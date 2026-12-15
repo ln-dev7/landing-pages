@@ -1,0 +1,1 @@
+Argot, a localization agent: a release being translated into French, German, Spanish and Japanese

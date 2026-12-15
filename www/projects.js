@@ -1,6 +1,38 @@
 /* Live previews follow https://[slug]-lndev.vercel.app. */
 window.PROJECTS = [
   {
+    slug: "argot",
+    name: "Argot",
+    category: "A localization agent for product teams",
+    direction: "One colour per language",
+    group: "editorial",
+    description:
+      "A localization agent that translates each release into forty languages. The page loads in stages, the headline ends on a word that keeps changing language, and the product window types every translation in, with a tone switch and languages to add.",
+    short: "Write it once. Ship it in every language.",
+    type: "Host Grotesk, Sometype Mono",
+    signature: "A staged load-in, typed translations and a wordmark that settles out of other scripts",
+    colors: ["#F6F6F3", "#101113", "#DCCDFF", "#FFC6DC"],
+    stack: ["Next.js 16", "Tailwind CSS 4", "shadcn/ui", "Motion"],
+    image: "showcase/argot.jpg",
+    url: "https://argot-lndev.vercel.app",
+  },
+  {
+    slug: "lapse",
+    name: "Lapse",
+    category: "Payment recovery for subscriptions",
+    direction: "Graphite, lime and plus signs",
+    group: "editorial",
+    description:
+      "Payment recovery for subscriptions on a graphite page with a single lime signal. The headline strikes out lost and writes recovered, then a working flow runs its own test: change the retry day, select a step and the recovered amount follows.",
+    short: "Every failed payment, recovered.",
+    type: "Mona Sans, Azeret Mono",
+    signature: "A recovery flow that runs its own test, and a wordmark that fills up in lime",
+    colors: ["#0B0B0C", "#F1F1EE", "#C8F560", "#FF7A5C"],
+    stack: ["Next.js 16", "Tailwind CSS 4", "shadcn/ui", "Motion"],
+    image: "showcase/lapse.jpg",
+    url: "https://lapse-lndev.vercel.app",
+  },
+  {
     slug: "kudo",
     name: "Kudo",
     category: "Apps that get creators paid",

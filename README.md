@@ -12,6 +12,8 @@ clone, run and make your own.
 
 | Preview | Project | Concept |
 | --- | --- | --- |
+| [![Argot](www/showcase/argot.jpg)](https://argot-lndev.vercel.app) | **[Argot](landing-pages/argot)** · [Live](https://argot-lndev.vercel.app) | A localization agent that ships every language |
+| [![Lapse](www/showcase/lapse.jpg)](https://lapse-lndev.vercel.app) | **[Lapse](landing-pages/lapse)** · [Live](https://lapse-lndev.vercel.app) | Failed payments recovered on a flow you can test |
 | [![Kudo](www/showcase/kudo.jpg)](https://kudo-lndev.vercel.app) | **[Kudo](landing-pages/kudo)** · [Live](https://kudo-lndev.vercel.app) | Six creator apps on one dithered page |
 | [![Mesa](www/showcase/mesa.jpg)](https://mesa-lndev.vercel.app) | **[Mesa](landing-pages/mesa)** · [Live](https://mesa-lndev.vercel.app) | Restaurant apps with a live floor plan |
 | [![Keel](www/showcase/keel.jpg)](https://keel-lndev.vercel.app) | **[Keel](landing-pages/keel)** · [Live](https://keel-lndev.vercel.app) | An issue tracker that lives on the keyboard |

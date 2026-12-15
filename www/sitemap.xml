@@ -2,7 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://free.shadcnpages.dev/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://free.shadcnpages.dev/showcase/argot.jpg</image:loc></image:image>
+    <image:image><image:loc>https://free.shadcnpages.dev/showcase/lapse.jpg</image:loc></image:image>
     <image:image><image:loc>https://free.shadcnpages.dev/showcase/kudo.jpg</image:loc></image:image>
     <image:image><image:loc>https://free.shadcnpages.dev/showcase/mesa.jpg</image:loc></image:image>
     <image:image><image:loc>https://free.shadcnpages.dev/showcase/keel.jpg</image:loc></image:image>
@@ -36,7 +38,7 @@
   </url>
   <url>
     <loc>https://free.shadcnpages.dev/collection</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://free.shadcnpages.dev/community</loc>

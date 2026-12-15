@@ -19,3 +19,8 @@ Vesper and Tenth were captured on November 25, 2026 from their local production 
 
 - Covers: `vesper.jpg`, `tenth.jpg`, 1920 × 1080 JPEG, captured at 1600 × 900 after the intro animations and placed in the same browser frame as the other showcases.
 - Collection checks cover all 30 cards, the three filters (11 immersive, 10 editorial, 9 playful), the featured stack and a 390 px mobile view without horizontal overflow.
+
+Argot and Lapse were captured on December 15, 2026 from their local production builds (Node 22, Next.js 16).
+
+- Covers: `argot.jpg`, `lapse.jpg`, 1920 × 1080 JPEG, captured at 1600 × 900 after the intro animations (Argot on the first word of its headline rotation, Lapse after its first test run) and placed in the same browser frame as the other showcases.
+- Page checks cover desktop, tablet and a 390 px mobile view without horizontal overflow, every interactive demo, the mobile menu, the 404 page and reduced motion, with no browser errors.

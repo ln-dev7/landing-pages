@@ -12,15 +12,15 @@ clone, run and make your own.
 
 | Preview | Project | Concept |
 | --- | --- | --- |
-| [![Larder](www/showcase/larder.jpg)](https://larder-lndev.vercel.app) | **[Larder](landing-pages/larder)** · [Live](https://larder-lndev.vercel.app) | Shop stock on a dashboard, with a sidebar for a header |
-| [![Tock](www/showcase/tock.jpg)](https://tock-lndev.vercel.app) | **[Tock](landing-pages/tock)** · [Live](https://tock-lndev.vercel.app) | Cron jobs under a dial that turns as you scroll |
 | [![Argot](www/showcase/argot.jpg)](https://argot-lndev.vercel.app) | **[Argot](landing-pages/argot)** · [Live](https://argot-lndev.vercel.app) | A localization agent that ships every language |
-| [![Lapse](www/showcase/lapse.jpg)](https://lapse-lndev.vercel.app) | **[Lapse](landing-pages/lapse)** · [Live](https://lapse-lndev.vercel.app) | Failed payments recovered on a flow you can test |
-| [![Kudo](www/showcase/kudo.jpg)](https://kudo-lndev.vercel.app) | **[Kudo](landing-pages/kudo)** · [Live](https://kudo-lndev.vercel.app) | Six creator apps on one dithered page |
-| [![Mesa](www/showcase/mesa.jpg)](https://mesa-lndev.vercel.app) | **[Mesa](landing-pages/mesa)** · [Live](https://mesa-lndev.vercel.app) | Restaurant apps with a live floor plan |
+| [![Larder](www/showcase/larder.jpg)](https://larder-lndev.vercel.app) | **[Larder](landing-pages/larder)** · [Live](https://larder-lndev.vercel.app) | Shop stock on a dashboard, with a sidebar for a header |
 | [![Keel](www/showcase/keel.jpg)](https://keel-lndev.vercel.app) | **[Keel](landing-pages/keel)** · [Live](https://keel-lndev.vercel.app) | An issue tracker that lives on the keyboard |
-| [![Folio](www/showcase/folio.jpg)](https://folio-lndev.vercel.app) | **[Folio](landing-pages/folio)** · [Live](https://folio-lndev.vercel.app) | Docs and wikis with an assistant that read every page |
+| [![Kudo](www/showcase/kudo.jpg)](https://kudo-lndev.vercel.app) | **[Kudo](landing-pages/kudo)** · [Live](https://kudo-lndev.vercel.app) | Six creator apps on one dithered page |
+| [![Lapse](www/showcase/lapse.jpg)](https://lapse-lndev.vercel.app) | **[Lapse](landing-pages/lapse)** · [Live](https://lapse-lndev.vercel.app) | Failed payments recovered on a flow you can test |
+| [![Tock](www/showcase/tock.jpg)](https://tock-lndev.vercel.app) | **[Tock](landing-pages/tock)** · [Live](https://tock-lndev.vercel.app) | Cron jobs under a dial that turns as you scroll |
 | [![Hum](www/showcase/hum.jpg)](https://hum-lndev.vercel.app) | **[Hum](landing-pages/hum)** · [Live](https://hum-lndev.vercel.app) | Team chat with a catch-up that reads the backlog |
+| [![Mesa](www/showcase/mesa.jpg)](https://mesa-lndev.vercel.app) | **[Mesa](landing-pages/mesa)** · [Live](https://mesa-lndev.vercel.app) | Restaurant apps with a live floor plan |
+| [![Folio](www/showcase/folio.jpg)](https://folio-lndev.vercel.app) | **[Folio](landing-pages/folio)** · [Live](https://folio-lndev.vercel.app) | Docs and wikis with an assistant that read every page |
 | [![Wren](www/showcase/wren.jpg)](https://wren-lndev.vercel.app) | **[Wren](landing-pages/wren)** · [Live](https://wren-lndev.vercel.app) | An AI thinking partner that writes alongside you |
 | [![Vesper](www/showcase/vesper.jpg)](https://vesper-lndev.vercel.app) | **[Vesper](landing-pages/vesper)** · [Live](https://vesper-lndev.vercel.app) | A team digest that fills as the sun goes down |
 | [![Tenth](www/showcase/tenth.jpg)](https://tenth-lndev.vercel.app) | **[Tenth](landing-pages/tenth)** · [Live](https://tenth-lndev.vercel.app) | A freelancer card that sets tax aside |

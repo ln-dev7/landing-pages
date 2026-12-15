@@ -30,3 +30,9 @@ Larder and Tock were captured on December 15, 2026 from their local production b
 - Covers: `larder.jpg`, `tock.jpg`, 1920 × 1080 JPEG, captured at 1600 × 900 after the intro animations and placed in the same browser frame as the other showcases.
 - Page checks cover desktop, tablet and a 390 px mobile view without horizontal overflow, every interactive demo, both header-free navigations (Larder's sidebar, command menu and tab bar; Tock's dial by scroll, click and keyboard), the 404 page and reduced motion, with no browser errors.
 - Collection checks cover all 34 cards and the three filters (14 editorial, 9 playful, 11 immersive).
+
+Tock and Lapse were redesigned on December 15, 2026 (more colour, larger type, more motion; Tock's dial scale redrawn) and captured again the same day from their local production builds.
+
+- Covers: `tock.jpg`, `lapse.jpg`, 1920 × 1080 JPEG, captured at 1600 × 900 after the intro animations (Lapse after its first test run) and placed in the same browser frame as the other showcases.
+- Page checks cover desktop, tablet and a 390 px mobile view without horizontal overflow, every interactive demo, Tock's dial (scroll, click, keyboard, labels on their marks), Lapse's mobile menu, the 404 page and reduced motion, with no browser errors.
+- The collection order changed the same day; checks cover all 34 cards in the new order, the three filters and the featured stack.

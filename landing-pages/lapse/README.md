@@ -1,0 +1,28 @@
+# Lapse
+
+A fictional payment recovery tool for subscriptions. It retries each declined card on the morning it is most likely to clear, and writes to the customer only when it has to.
+
+## Run
+
+```sh
+pnpm install
+pnpm dev --port 3209
+```
+
+Next.js · React · Tailwind CSS · fully customized shadcn/ui (Base UI). The flow steps, retry setting, switch, decline reasons, email tone, calculator sliders, FAQ and mobile navigation work with the keyboard. Motion respects reduced-motion preferences. Fonts are local.
+
+## Interactive demo
+
+The page loads in stages: the headline arrives word by word, “lost” is struck through and “recovered” takes its place, then the flow window rises and runs a first test on its own.
+
+The window holds a working recovery flow: a trigger, a wait, a retry and two branches. Run the test to watch 312 failed payments travel through it, change the retry day or remove the text message and the recovered amount follows, and select any step to read what the customer receives. Further down, pick a decline reason to see its play on a fourteen-day line, change the tone of the email, and move the calculator sliders.
+
+The footer loads in the same way when it scrolls into view: the wordmark fills up from left to right.
+
+The companies, the rates and the prices are invented, and nothing here is financial advice. Nothing is saved and nothing leaves the page.
+
+## Credits
+
+Mona Sans and Azeret Mono: SIL Open Font License, included alongside the font files. Icons: Lucide (ISC). Animated numbers: [NumberFlow](https://number-flow.barvian.me) (MIT). Micro-interactions: [Motion](https://motion.dev) (MIT). Original SVG logo. Code: MIT.
+
+Designed and developed by [LN](https://lndev.me). [Support the project](https://lndev.mychariow.shop/prd_3cu1s0).

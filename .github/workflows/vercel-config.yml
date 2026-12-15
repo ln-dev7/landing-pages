@@ -1,4 +1,4 @@
-name: Validate Vercel build filters
+name: Validate Vercel build filters and site pages
 
 on:
   pull_request:
@@ -7,12 +7,16 @@ on:
       - 'www/vercel.json'
       - '.github/scripts/check-vercel-config.mjs'
       - '.github/workflows/vercel-config.yml'
+      - 'www/**'
+      - 'scripts/build-site.mjs'
   push:
     paths:
       - 'landing-pages/**/vercel.json'
       - 'www/vercel.json'
       - '.github/scripts/check-vercel-config.mjs'
       - '.github/workflows/vercel-config.yml'
+      - 'www/**'
+      - 'scripts/build-site.mjs'
 
 permissions:
   contents: read
@@ -26,3 +30,5 @@ jobs:
         with:
           node-version: '22'
       - run: node .github/scripts/check-vercel-config.mjs
+      # The site pages are written from www/projects.js, pro.js and the script: they must match.
+      - run: node scripts/build-site.mjs --check

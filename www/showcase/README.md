@@ -40,3 +40,10 @@ Tock and Lapse were redesigned on December 15, 2026 (more colour, larger type, m
 Lapse lost its header bar later that day (a floating island with the sections on a line that fills up) and `lapse.jpg` was captured again the same way.
 
 Covers are cached by browsers for a week (`vercel.json`). When a cover is replaced under the same file name, add or raise `?v=` on its `image` in `projects.js`, as done for `tock.jpg?v=2` and `lapse.jpg?v=2`, so returning visitors get the new one.
+
+The collection site was redesigned on December 15, 2026: one neutral frame in Geist around the pages, light and dark, a page for each landing page with a live preview, and all pages written from `projects.js` by `scripts/build-site.mjs`.
+
+- `shots/<slug>.jpg`, 1200 × 675 JPEG: the page alone, cut out of its cover by `scripts/make-shots.py` (the frame of each cover generation is recorded in that script). The site shows these; the covers stay for the README and social previews. A shot's address carries a hash of its content, so a replaced picture is fetched again without a manual `?v=`.
+- `../media/og-image.jpg`, the favicon and the app icons were redrawn for the new look (asterisk mark, headline and three shots).
+- Site checks cover the home page, the collection (34 cards, three style filters, the theme filter, search, the empty state, links that carry a filter), four landing pages (pager, live preview in a frame at desktop and phone size), the community page and the 404, at 1440, 1024, 768, 390 and 360 px without horizontal overflow, in light and dark, with reduced motion, and every internal link and picture address (828 references) answering.
+

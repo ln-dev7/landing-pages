@@ -63,18 +63,38 @@ See each project's README for its configuration.
 
 ## Showcase
 
-`www/` is the collection website, built with HTML, CSS and JavaScript: a selection of four pages on `/` (`FEATURED` in
-`projects.js`), the whole collection on `/collection` (`PROJECTS` in the same file) and the community pages on
-`/community` (`community.js`). No dependencies or build step.
+`www/` is the collection website: a selection of four pages on `/`, the whole collection on `/collection` with search
+and filters by style and theme, one page per landing page on `/landing-pages/<slug>` (live preview in a frame, source,
+commands, typefaces, palette) and the community pages on `/community`. Plain HTML, CSS and JavaScript, light and dark,
+no dependencies and no build step on Vercel.
 
-Shadcn Pages Pro is shown on the site: `www/pro.js` holds `live: true`, which adds a Pro link to the header (in place of
-"The idea") and the footer, the "Need the whole site?" section after the collection (covers in `www/showcase/pro/`), and
-a "The full site, every page" link on the free pages listed in `fullSites`. Setting it to `false` hides all of it. The
-header logic for Community and Pro lives in `www/site-nav.js`. From the repository root:
+The pages are written from the data by a script, and committed:
+
+- `www/projects.js` lists the landing pages in collection order (`PROJECTS`) and the four on the home page (`FEATURED`).
+- `www/pro.js` holds Shadcn Pages Pro: `live: true` shows the "Get Pro" button, the "Need the whole site?" block, the
+  Pro strip in the collection and a "Full site in Pro" tag on the free pages listed in `fullSites`; `false` hides all of it.
+- `www/community.js` lists the community pages. That page is drawn in the browser, so it needs no rebuild.
+
+After changing `projects.js`, `pro.js` or the script, run it and commit the result (a GitHub check fails otherwise):
 
 ```bash
-cd www
-python3 -m http.server 8000
+node scripts/build-site.mjs          # writes index, collection, community, 404, landing-pages/*, sitemap, manifest
+node scripts/build-site.mjs --check  # what the GitHub check runs
+```
+
+Each landing page has two pictures: its cover in `www/showcase/` (the page in a browser frame, used here in the README
+and for social previews) and the page alone in `www/showcase/shots/`, which the site shows. After adding or replacing a
+cover:
+
+```bash
+python3 scripts/make-shots.py <slug>   # needs Pillow; without a slug it redoes every page
+node scripts/build-site.mjs
+```
+
+To look at the site locally, with the same clean addresses as in production:
+
+```bash
+npx serve www
 ```
 
 ## Deploy

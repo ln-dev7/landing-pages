@@ -17,6 +17,22 @@ const rise = {
   hidden: { opacity: 0, y: 18, filter: "blur(10px)" },
   show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease } },
 };
+/* Scroll-in: the same rise, played once when the block comes into view. */
+function Reveal({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  return (
+    <motion.div className={className} variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} transition={{ delay }}>
+      {children}
+    </motion.div>
+  );
+}
+const tileIn = {
+  hidden: { opacity: 0, y: 36, scale: 0.97, filter: "blur(10px)" },
+  show: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transition: { duration: 0.8, ease } },
+};
+const word = {
+  hidden: { opacity: 0, y: "0.45em", rotate: 4, filter: "blur(14px)" },
+  show: { opacity: 1, y: 0, rotate: 0, filter: "blur(0px)", transition: { duration: 0.85, ease } },
+};
 const cascade = (delayChildren = 0, staggerChildren = 0.08) => ({
   hidden: {},
   show: { transition: { delayChildren, staggerChildren } },
@@ -53,8 +69,11 @@ function useNow() {
 
 /*
  * No header: the navigation is a dial that hangs from the top of the window.
- * Its labels sit on the arc and the dial turns until the current section is under the hand.
+ * Its labels sit on the arc and the dial turns until the current section is over the red index.
+ * The scale is drawn from the same step as the labels: ten marks per section, so every label
+ * stands on a long mark at every window width. The marks of the labels belong to their links.
  */
+const marks = Array.from({ length: 121 }, (_, n) => n - 40);
 function Dial({ active, onSelect }: { active: string; onSelect: (id: string) => void }) {
   // A label reached with the keyboard may be out of sight: the dial turns to it while it has focus.
   const [focused, setFocused] = useState<number | null>(null);
@@ -68,10 +87,13 @@ function Dial({ active, onSelect }: { active: string; onSelect: (id: string) => 
     <nav className="dial" aria-label="Main" style={{ "--index": index } as React.CSSProperties}>
       <span className="dial-disc" aria-hidden="true" />
       <div className="dial-rot">
-        <svg className="dial-ticks" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="98.4" pathLength="720" />
-          <circle cx="100" cy="100" r="97.8" pathLength="720" data-major="true" />
-        </svg>
+        <span className="dial-scale" aria-hidden="true">
+          {marks.map((k) => {
+            const long = k % 10 === 0;
+            if (long && k >= 0 && k < sections.length * 10) return null;
+            return <i key={k} style={{ "--k": k } as React.CSSProperties} data-size={long ? "long" : k % 5 === 0 ? "mid" : undefined} />;
+          })}
+        </span>
         {sections.map((s, i) => (
           <a
             key={s.id}
@@ -86,7 +108,7 @@ function Dial({ active, onSelect }: { active: string; onSelect: (id: string) => 
           </a>
         ))}
       </div>
-      <span className="dial-hand" aria-hidden="true" />
+      <span className="dial-index" aria-hidden="true" />
     </nav>
   );
 }
@@ -99,6 +121,7 @@ const presets = [
   { id: "weekdays", label: "Weekdays at 9:00", cron: "0 9 * * 1-5", text: "At 09:00, Monday to Friday", monthly: 22, lit: (i: number) => i === 36 },
   { id: "nightly", label: "Every night at 2:30", cron: "30 2 * * *", text: "At 02:30, every day", monthly: 30, lit: (i: number) => i === 10 },
 ];
+const fields = ["minute", "hour", "day", "month", "weekday"];
 const jobSteps = [1, 5, 10, 25, 50, 100, 250, 500, 1000, 2500];
 const FREE = 100000;
 
@@ -144,13 +167,27 @@ function Composer({ now }: { now: Date | null }) {
           ))}
         </div>
         <p className="cron mono" aria-live="polite">
-          <span>{preset.cron}</span>
+          <span className="sr-only">{preset.cron}</span>
+          <span className="cron-fields" aria-hidden="true">
+            {preset.cron.split(" ").map((f, n) => (
+              <motion.span
+                key={`${preset.id}-${n}`}
+                data-f={n}
+                initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.45, ease, delay: n * 0.05 }}
+              >
+                <b>{f}</b>
+                <i>{fields[n]}</i>
+              </motion.span>
+            ))}
+          </span>
           <small>{preset.text}</small>
         </p>
         <div className="day" aria-hidden="true">
           <div className="day-ticks">
             {Array.from({ length: 96 }, (_, i) => (
-              <i key={i} data-lit={preset.lit(i)} data-now={i === nowTick} data-hour={i % 4 === 0} />
+              <i key={i} style={{ "--i": i } as React.CSSProperties} data-lit={preset.lit(i)} data-now={i === nowTick} data-hour={i % 4 === 0} />
             ))}
           </div>
           <p className="mono">
@@ -217,16 +254,25 @@ function Composer({ now }: { now: Date | null }) {
 function Hero({ now }: { now: Date | null }) {
   return (
     <section className="hero" id="top">
+      <div className="aurora" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
       <div className="ticks-bg" aria-hidden="true" />
+      <div className="arcs-bg" aria-hidden="true" />
       <motion.div className="wrap" variants={cascade(0.2, 0.09)} initial="hidden" animate="show">
         <div className="hero-copy">
           <motion.p className="hero-tag mono" variants={rise}>
             <i /> UTC {now ? `${two(now.getUTCHours())}:${two(now.getUTCMinutes())}:${two(now.getUTCSeconds())}` : "··:··:··"}
           </motion.p>
-          <h1>
-            <motion.span variants={rise}>Every job,</motion.span>
-            <motion.span variants={rise}>
-              on the <em>tick.</em>
+          <h1 aria-label="Every job, on the tick.">
+            <motion.span variants={cascade(0, 0.07)} aria-hidden="true">
+              <motion.span variants={word}>Every</motion.span> <motion.span variants={word}>job,</motion.span>
+            </motion.span>
+            <motion.span variants={cascade(0, 0.07)} aria-hidden="true">
+              <motion.span variants={word}>on</motion.span> <motion.span variants={word}>the</motion.span>{" "}
+              <motion.em variants={word}>tick.</motion.em>
             </motion.span>
           </h1>
           <motion.p className="hero-sub" variants={rise}>
@@ -242,12 +288,15 @@ function Hero({ now }: { now: Date | null }) {
             </Button>
           </motion.div>
           <motion.div className="sat sat-a" variants={rise} aria-hidden="true">
+            <div>
             <p className="mono">nightly-backup</p>
             <p>
               <b>02:30:00</b> <span>41 s</span> <Check size={13} strokeWidth={3} />
             </p>
+            </div>
           </motion.div>
           <motion.div className="sat sat-b" variants={rise} aria-hidden="true">
+            <div>
             <p className="mono">stripe-sync</p>
             <p>
               <b>Retry 2 of 3</b> <span>in 8 s</span>
@@ -257,16 +306,21 @@ function Hero({ now }: { now: Date | null }) {
               <i data-on="true" />
               <i />
             </span>
+            </div>
           </motion.div>
           <motion.div className="sat sat-c" variants={rise} aria-hidden="true">
+            <div>
             <p className="mono">On time, 30 days</p>
             <p className="sat-big">99.998%</p>
+            </div>
           </motion.div>
           <motion.div className="sat sat-d" variants={rise} aria-hidden="true">
+            <div>
             <p className="mono">send-digest</p>
             <p>
               <b>Drift</b> <span>+38 ms</span>
             </p>
+            </div>
           </motion.div>
         </div>
         <motion.div
@@ -287,12 +341,14 @@ function Hero({ now }: { now: Date | null }) {
 const names = ["send-digest", "expire-sessions", "stripe-sync", "rebuild-search", "warm-cache", "nightly-backup", "rotate-keys"];
 const regions = ["fra1", "iad1", "sin1"];
 type Run = { id: number; at: string; job: string; ms: number; retried: boolean; region: string };
+const tookOf = (id: number) => 80 + ((Math.abs(id) * 137) % 900);
+const retriedOf = (id: number) => Math.abs(id) % 6 === 4;
 const makeRun = (id: number, at: Date): Run => ({
   id,
   at: `${two(at.getHours())}:${two(at.getMinutes())}:${two(at.getSeconds())}`,
   job: names[(id * 3) % names.length],
-  ms: 80 + ((id * 137) % 900),
-  retried: id % 6 === 4,
+  ms: tookOf(id),
+  retried: retriedOf(id),
   region: regions[id % regions.length],
 });
 function Runs() {
@@ -324,7 +380,7 @@ function Runs() {
           <i /> Live
         </p>
         <p className="runs-count">
-          <b className="mono">
+          <b>
             <NumberFlow value={48210 + counter.current} locales="en-US" />
           </b>{" "}
           runs today
@@ -336,6 +392,11 @@ function Runs() {
           Only retries
         </button>
       </header>
+      <div className="pulse" aria-hidden="true">
+        {Array.from({ length: 64 }, (_, n) => counter.current - 64 + n).map((id) => (
+          <i key={id} data-retried={retriedOf(id)} style={{ height: `${16 + (tookOf(id) / 980) * 84}%` }} />
+        ))}
+      </div>
       <div className="log" role="table" aria-label="Latest runs">
         <div className="log-row log-head mono" role="row">
           <span role="columnheader">Ran at</span>
@@ -350,13 +411,14 @@ function Runs() {
               <span role="cell" className="mono">
                 {r.at}
               </span>
-              <span role="cell" className="mono log-job">
+              <span role="cell" className="mono log-job" data-hue={names.indexOf(r.job) % 4}>
                 {r.job}
               </span>
               <span role="cell" className="mono">
                 {r.region}
               </span>
-              <span role="cell" className="mono">
+              <span role="cell" className="mono took">
+                <i style={{ width: `${Math.round(r.ms / 9.8)}%` }} />
                 {r.ms} ms
               </span>
               <span role="cell">
@@ -368,6 +430,27 @@ function Runs() {
           ))}
         </AnimatePresence>
         {shown.length === 0 && <p className="log-empty">No retry in the last runs. That is the usual state of things.</p>}
+      </div>
+    </div>
+  );
+}
+
+/* A band of promises that keeps moving between the hero and the log. */
+const promises = ["On the tick", "Billed per run", "Retries are free", "No server to keep awake", "To the second", "100,000 runs free"];
+function Band() {
+  return (
+    <div className="band" aria-hidden="true">
+      <div className="band-track">
+        {[0, 1].map((n) => (
+          <p key={n}>
+            {promises.map((t) => (
+              <span key={t}>
+                {t}
+                <i />
+              </span>
+            ))}
+          </p>
+        ))}
       </div>
     </div>
   );
@@ -516,6 +599,7 @@ function Footer({ onSelect }: { onSelect: (id: string) => void }) {
 
 export default function Tock() {
   const now = useNow();
+  const [plansSeen, setPlansSeen] = useState(false);
   const { active, select } = useActiveSection(
     sections.map((s) => s.id),
     260,
@@ -537,37 +621,57 @@ export default function Tock() {
 
       <main id="main">
         <Hero now={now} />
+        <Band />
 
         <section className="section" id="runs">
           <div className="wrap">
-            <div className="head split">
+            <Reveal className="head split">
               <div>
-                <p className="eyebrow mono">Runs</p>
-                <h2>Every run, with the second it started on.</h2>
+                <p className="eyebrow mono">
+                  <b>01</b> Runs
+                </p>
+                <h2>
+                  Every run, with the <em>second</em> it started on.
+                </h2>
               </div>
               <p className="lede">The log is the product. Each line says when the job was due, when it ran, how long it took and what came back.</p>
-            </div>
-            <Runs />
+            </Reveal>
+            <Reveal delay={0.1}>
+              <Runs />
+            </Reveal>
           </div>
         </section>
 
         <section className="section" id="reliability">
           <div className="wrap">
-            <div className="head">
-              <p className="eyebrow mono">Reliability</p>
-              <h2>The boring parts of cron, done properly.</h2>
-            </div>
-            <div className="bento">
-              <article className="tile tile-wide">
-                <div>
-                  <h3>Late by almost nothing</h3>
-                  <p>Runs are queued ahead of time and released on the second, from the region closest to your endpoint.</p>
+            <Reveal className="head">
+              <p className="eyebrow mono">
+                <b>02</b> Reliability
+              </p>
+              <h2>
+                The boring parts of cron, <em>done properly.</em>
+              </h2>
+            </Reveal>
+            <motion.div className="bento" variants={cascade(0, 0.1)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
+              <motion.article className="tile tile-wide" variants={tileIn}>
+                <div className="tile-top">
+                  <div>
+                    <h3>Late by almost nothing</h3>
+                    <p>Runs are queued ahead of time and released on the second, from the region closest to your endpoint.</p>
+                  </div>
+                  <p className="tile-figure">
+                    <b>
+                      <CountIn value={6} />
+                    </b>
+                    <span>ms, median delay</span>
+                  </p>
                 </div>
                 <div className="drift" aria-hidden="true">
                   <p className="drift-line">
-                    {Array.from({ length: 13 }, (_, i) => (
-                      <i key={i} data-run={i % 3 === 0} />
+                    {Array.from({ length: 37 }, (_, i) => (
+                      <i key={i} data-run={i % 9 === 0} />
                     ))}
+                    <span className="drift-dot" />
                   </p>
                   <p className="drift-stats mono">
                     <span>
@@ -581,8 +685,8 @@ export default function Tock() {
                     </span>
                   </p>
                 </div>
-              </article>
-              <article className="tile">
+              </motion.article>
+              <motion.article className="tile tile-amber" variants={tileIn}>
                 <span className="tile-icon">
                   <RotateCw size={18} />
                 </span>
@@ -593,16 +697,19 @@ export default function Tock() {
                   <span style={{ flexGrow: 2 }}>4 s</span>
                   <span style={{ flexGrow: 4 }}>16 s</span>
                 </p>
-              </article>
-              <article className="tile tile-span">
+              </motion.article>
+              <motion.article className="tile tile-span tile-iris" variants={tileIn}>
+                <span className="tile-ghost mono" aria-hidden="true">
+                  02:30
+                </span>
                 <span className="tile-icon">
                   <Globe size={18} />
                 </span>
                 <h3>Daylight saving, handled</h3>
                 <p>Twice a year a clock skips an hour or repeats one. See what happens to a job due at 02:30.</p>
                 <Dst />
-              </article>
-              <article className="tile tile-red">
+              </motion.article>
+              <motion.article className="tile tile-red" variants={tileIn}>
                 <span className="tile-icon">
                   <Bell size={18} />
                 </span>
@@ -614,21 +721,33 @@ export default function Tock() {
                   </b>
                   <span>alerts last month, across 1.4 million runs</span>
                 </p>
-              </article>
-            </div>
+              </motion.article>
+            </motion.div>
           </div>
         </section>
 
         <section className="section" id="pricing">
           <div className="wrap">
-            <div className="head center">
-              <p className="eyebrow mono">Pricing</p>
-              <h2>Pay for runs that ran.</h2>
+            <Reveal className="head center">
+              <p className="eyebrow mono">
+                <b>03</b> Pricing
+              </p>
+              <h2>
+                Pay for runs <em>that ran.</em>
+              </h2>
               <p className="lede">Prices are invented for this concept. Nothing is billed.</p>
-            </div>
-            <div className="plans">
+            </Reveal>
+            <motion.div
+              className="plans"
+              data-seen={plansSeen}
+              onViewportEnter={() => setPlansSeen(true)}
+              variants={cascade(0, 0.12)}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.25 }}
+            >
               {plans.map((p) => (
-                <article className="plan" key={p.name} data-featured={p.featured}>
+                <motion.article className="plan" key={p.name} data-featured={p.featured} data-plan={p.name.toLowerCase()} variants={tileIn}>
                   <p className="plan-name">{p.name}</p>
                   <p className="price">
                     {p.price} <span>{p.note}</span>
@@ -638,7 +757,7 @@ export default function Tock() {
                   </Button>
                   <p className="plan-meter" aria-hidden="true">
                     {Array.from({ length: 40 }, (_, i) => (
-                      <i key={i} data-on={i < p.meter} />
+                      <i key={i} style={{ "--i": i } as React.CSSProperties} data-on={i < p.meter} />
                     ))}
                   </p>
                   <ul>
@@ -648,19 +767,25 @@ export default function Tock() {
                       </li>
                     ))}
                   </ul>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
         <section className="section" id="faq">
           <div className="wrap faq-grid">
-            <div className="head">
-              <p className="eyebrow mono">FAQ</p>
-              <h2>Before you delete the crontab.</h2>
-            </div>
-            <Faq items={faq} />
+            <Reveal className="head">
+              <p className="eyebrow mono">
+                <b>04</b> FAQ
+              </p>
+              <h2>
+                Before you delete <em>the crontab.</em>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <Faq items={faq} />
+            </Reveal>
           </div>
         </section>
       </main>

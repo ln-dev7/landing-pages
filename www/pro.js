@@ -1,11 +1,11 @@
 /*
- * Shadcn Pages Pro on the free site. Everything below stays invisible while `live` is false.
- * The day the Pro site opens, set `live: true` and the free site shows, with no other change:
+ * Shadcn Pages Pro on the free site. The Pro site is open, so `live` is true and the free site shows:
  *   - a "Pro" link in the header (it takes the place of "The idea", like "Community" does),
  *     plus a compact "Pro" pill on mobile;
  *   - the "Need the whole site?" section after the collection, with the covers below;
  *   - a "Full site in Pro" link on every free page listed in `fullSites`;
  *   - a "Shadcn Pages Pro" link in the footer.
+ * Set `live: false` and all of it disappears, with no other change.
  */
 window.PRO = {
   live: true,

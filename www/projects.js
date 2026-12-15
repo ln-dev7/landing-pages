@@ -1,4 +1,8 @@
-/* Live previews follow https://[slug]-lndev.vercel.app. */
+/*
+ * The landing pages, in collection order. Live previews follow https://[slug]-lndev.vercel.app.
+ * The site's pages are written from this file: after a change, run `node scripts/build-site.mjs`
+ * (and `python3 scripts/make-shots.py <slug>` first when a cover is new or replaced), then commit the result.
+ */
 window.PROJECTS = [
   {
     slug: "argot",

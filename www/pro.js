@@ -1,11 +1,12 @@
 /*
  * Shadcn Pages Pro on the free site. The Pro site is open, so `live` is true and the free site shows:
- *   - a "Pro" link in the header (it takes the place of "The idea", like "Community" does),
- *     plus a compact "Pro" pill on mobile;
- *   - the "Need the whole site?" section after the collection, with the covers below;
- *   - a "Full site in Pro" link on every free page listed in `fullSites`;
+ *   - a "Get Pro" button in the header (a "Sponsor" button takes its place when Pro is hidden);
+ *   - the "Need the whole site?" block on the home page, with three covers;
+ *   - a Pro strip in the middle of the collection;
+ *   - a "Full site in Pro" tag on every free page listed in `fullSites`, and a link on that page's own page;
  *   - a "Shadcn Pages Pro" link in the footer.
- * Set `live: false` and all of it disappears, with no other change.
+ * Set `live: false`, run `node scripts/build-site.mjs`, and all of it disappears.
+ * The pages are written by that script: run it after any change to this file.
  */
 window.PRO = {
   live: true,
@@ -15,7 +16,9 @@ window.PRO = {
   price: { launch: 99, regular: 129 },
   // Free pages that also exist as a complete site in Pro: free slug → Pro template slug.
   fullSites: { keel: "keel", hum: "hum", kudo: "kudo", mesa: "mesa", folio: "folio" },
-  // Covers shown in the section, in this order (960×600 images in showcase/pro/).
+  // The large cover of the "Need the whole site?" block on the home page; the next two in `showcase` sit under it.
+  lead: "halcyon",
+  // Pro covers, in this order (960×600 images in showcase/pro/).
   showcase: [
     { slug: "conduit", name: "Conduit", niche: "AI agents for operations" },
     { slug: "halcyon", name: "Halcyon", niche: "Uptime monitoring" },

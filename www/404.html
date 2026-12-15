@@ -2,34 +2,78 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Page not found — Shadcn Pages Free</title>
+    <meta name="description" content="This page is not part of Shadcn Pages Free." />
+    <meta name="keywords" content="shadcn pages, shadcnpages, shadcn templates, shadcn/ui templates, shadcn landing page, shadcn landing page template, free shadcn templates, next.js landing page templates, tailwind css landing page, open source landing pages, react landing page templates" />
+    <meta name="author" content="LN" />
+    <meta name="application-name" content="Shadcn Pages Free" />
     <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://free.shadcnpages.dev/404" />
+    <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shadcn Pages" />
+    <meta property="og:url" content="https://free.shadcnpages.dev/404" />
+    <meta property="og:title" content="Page not found — Shadcn Pages Free" />
+    <meta property="og:description" content="This page is not part of Shadcn Pages Free." />
+    <meta property="og:image" content="https://free.shadcnpages.dev/media/og-image.jpg" />
+    <meta property="og:image:alt" content="Shadcn Pages Free, the open-source shadcn/ui landing page collection by LN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Page not found — Shadcn Pages Free" />
+    <meta name="twitter:description" content="This page is not part of Shadcn Pages Free." />
+    <meta name="twitter:image" content="https://free.shadcnpages.dev/media/og-image.jpg" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link
-      rel="icon"
-      href="/media/favicon-32.png"
-      type="image/png"
-      sizes="32x32"
-    />
+    <link rel="icon" href="/media/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/media/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="preload" href="/media/fonts/Geist[wght].woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=20" />
     <script>
       try {
         var t = localStorage.getItem("theme");
-        if (t === "light" || t === "dark")
-          document.documentElement.dataset.theme = t;
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
   </head>
   <body>
-    <main class="wrap notfound">
-      <p class="eyebrow">
-        <span class="dot" aria-hidden="true"></span>Error 404
-      </p>
-      <h1 class="hero__title">This page<br /><em>isn't here.</em></h1>
-      <a class="button" href="/collection">Back to the collection</a>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap site-header__in">
+        <a class="brand" href="/" aria-label="Shadcn Pages Free, home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg> Shadcn Pages <span class="brand__free">Free</span></a>
+        <nav class="site-nav" aria-label="Main"><a href="/collection">Collection <span class="count">34</span></a><a href="/community">Community</a><a href="https://github.com/ln-dev7/landing-pages" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></nav>
+        <div class="site-header__end">
+          <button class="icon-button theme-toggle" type="button" aria-label="Switch theme"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+          <a class="button button--primary" href="https://shadcnpages.dev" target="_blank" rel="noopener"><span class="wide-only">Get&nbsp;</span>Pro <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <button class="icon-button menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h16M4 15h16"/></svg></button>
+        </div>
+      </div>
+      <nav class="wrap mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+        <a href="/collection">Collection <span class="count">34</span></a>
+        <a href="/community">Community</a>
+        <a href="https://github.com/ln-dev7/landing-pages" target="_blank" rel="noopener">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="https://lndev.mychariow.shop/prd_3cu1s0" target="_blank" rel="noopener">Sponsor the project <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <button class="button theme-toggle" type="button" style="margin-top: 16px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg> Switch theme</button>
+      </nav>
+    </header>
+    <main id="main" class="wrap notfound">
+      <p class="kicker">Error 404</p>
+      <h1>This page isn't here.</h1>
+      <a class="button button--primary button--lg" href="/collection">Back to the collection <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </main>
+    <footer class="wrap site-footer">
+      <p><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg> Shadcn Pages Free</strong> <span>an open-source project by <a href="https://lndev.me" target="_blank" rel="noopener">LN</a></span></p>
+      <nav aria-label="Footer">
+        <a href="/collection">Collection</a>
+        <a href="/community">Community</a>
+        <a href="https://github.com/ln-dev7/landing-pages" target="_blank" rel="noopener">Source code <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="https://lndev.mychariow.shop/prd_3cu1s0" target="_blank" rel="noopener">Sponsor <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="https://shadcnpages.dev" target="_blank" rel="noopener">Shadcn Pages Pro <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <span>MIT · © <span data-year>2026</span></span>
+      </nav>
+    </footer>
     <script src="/analytics.js" defer></script>
+    <script src="/script.js?v=20" defer></script>
   </body>
 </html>

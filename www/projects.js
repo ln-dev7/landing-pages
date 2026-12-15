@@ -1,6 +1,38 @@
 /* Live previews follow https://[slug]-lndev.vercel.app. */
 window.PROJECTS = [
   {
+    slug: "larder",
+    name: "Larder",
+    category: "Stock that reorders itself, for shops",
+    direction: "A dashboard instead of a header",
+    group: "editorial",
+    description:
+      "A stock tool for independent shops, laid out like the product itself. There is no header: the sidebar of the dashboard is the navigation, with a command menu on ⌘K. Send the suggested order or switch to a busy weekend and the whole overview follows.",
+    short: "The shelf that reorders itself.",
+    type: "Rethink Sans, Chivo Mono",
+    signature: "No header: the sidebar of the dashboard is the navigation, with a command menu",
+    colors: ["#E2F1E2", "#17231C", "#258A4C", "#F2C14E"],
+    stack: ["Next.js 16", "Tailwind CSS 4", "shadcn/ui", "Motion"],
+    image: "showcase/larder.jpg",
+    url: "https://larder-lndev.vercel.app",
+  },
+  {
+    slug: "tock",
+    name: "Tock",
+    category: "Cron jobs, billed per run",
+    direction: "A dial instead of a header",
+    group: "editorial",
+    description:
+      "A cron scheduler for developers on a near-black page with one red hand. There is no header: a dial hangs from the top of the window and turns to the section you are reading. Pick a schedule, watch its runs light up and move the bill.",
+    short: "Every job, on the tick.",
+    type: "Wix Madefor Display, Commit Mono",
+    signature: "No header: a dial of section labels turns as you scroll",
+    colors: ["#0A0B0D", "#F2F1EC", "#FF4D2E", "#8B8C8A"],
+    stack: ["Next.js 16", "Tailwind CSS 4", "shadcn/ui", "Motion"],
+    image: "showcase/tock.jpg",
+    url: "https://tock-lndev.vercel.app",
+  },
+  {
     slug: "argot",
     name: "Argot",
     category: "A localization agent for product teams",

@@ -12,6 +12,8 @@ clone, run and make your own.
 
 | Preview | Project | Concept |
 | --- | --- | --- |
+| [![Larder](www/showcase/larder.jpg)](https://larder-lndev.vercel.app) | **[Larder](landing-pages/larder)** · [Live](https://larder-lndev.vercel.app) | Shop stock on a dashboard, with a sidebar for a header |
+| [![Tock](www/showcase/tock.jpg)](https://tock-lndev.vercel.app) | **[Tock](landing-pages/tock)** · [Live](https://tock-lndev.vercel.app) | Cron jobs under a dial that turns as you scroll |
 | [![Argot](www/showcase/argot.jpg)](https://argot-lndev.vercel.app) | **[Argot](landing-pages/argot)** · [Live](https://argot-lndev.vercel.app) | A localization agent that ships every language |
 | [![Lapse](www/showcase/lapse.jpg)](https://lapse-lndev.vercel.app) | **[Lapse](landing-pages/lapse)** · [Live](https://lapse-lndev.vercel.app) | Failed payments recovered on a flow you can test |
 | [![Kudo](www/showcase/kudo.jpg)](https://kudo-lndev.vercel.app) | **[Kudo](landing-pages/kudo)** · [Live](https://kudo-lndev.vercel.app) | Six creator apps on one dithered page |

@@ -24,3 +24,9 @@ Argot and Lapse were captured on December 15, 2026 from their local production b
 
 - Covers: `argot.jpg`, `lapse.jpg`, 1920 × 1080 JPEG, captured at 1600 × 900 after the intro animations (Argot on the first word of its headline rotation, Lapse after its first test run) and placed in the same browser frame as the other showcases.
 - Page checks cover desktop, tablet and a 390 px mobile view without horizontal overflow, every interactive demo, the mobile menu, the 404 page and reduced motion, with no browser errors.
+
+Larder and Tock were captured on December 15, 2026 from their local production builds (Node 22, Next.js 16).
+
+- Covers: `larder.jpg`, `tock.jpg`, 1920 × 1080 JPEG, captured at 1600 × 900 after the intro animations and placed in the same browser frame as the other showcases.
+- Page checks cover desktop, tablet and a 390 px mobile view without horizontal overflow, every interactive demo, both header-free navigations (Larder's sidebar, command menu and tab bar; Tock's dial by scroll, click and keyboard), the 404 page and reduced motion, with no browser errors.
+- Collection checks cover all 34 cards and the three filters (14 editorial, 9 playful, 11 immersive).

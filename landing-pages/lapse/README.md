@@ -13,9 +13,9 @@ Next.js · React · Tailwind CSS · fully customized shadcn/ui (Base UI). The fl
 
 ## Interactive demo
 
-The page loads in stages: the headline arrives word by word, “lost” is struck through and “recovered” takes its place, then the flow window rises and runs a first test on its own.
+The page loads in stages: the headline arrives word by word, “lost” is struck through and “recovered” takes its place, then the flow window rises and runs a first test on its own. Recovered payments rise beside the headline on wide screens and pass in a ticker under the flow.
 
-The window holds a working recovery flow: a trigger, a wait, a retry and two branches. Run the test to watch 312 failed payments travel through it, change the retry day or remove the text message and the recovered amount follows, and select any step to read what the customer receives. Further down, pick a decline reason to see its play on a fourteen-day line, change the tone of the email, and move the calculator sliders.
+The window holds a working recovery flow: a trigger, a wait, a retry and two branches. Run the test to watch 312 failed payments travel through it, change the retry day or remove the text message and the recovered amount follows, and select any step to read what the customer receives. Each kind of step has its colour, and lit links pour downwards. Further down, pick a decline reason, each with a colour of its own, to see its play on a fourteen-day line, change the tone of the email, and move the calculator sliders. The key figures, the calculator answer and the main plan stand on slabs of lime, and sections rise into place as they scroll into view.
 
 The footer loads in the same way when it scrolls into view: the wordmark fills up from left to right.
 

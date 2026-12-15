@@ -24,6 +24,18 @@ const rise = {
   hidden: { opacity: 0, y: 18, filter: "blur(10px)" },
   show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease } },
 };
+/* Scroll-in: the same rise, played once when the block comes into view. */
+function Reveal({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  return (
+    <motion.div className={className} variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} transition={{ delay }}>
+      {children}
+    </motion.div>
+  );
+}
+const tileIn = {
+  hidden: { opacity: 0, y: 36, scale: 0.97, filter: "blur(10px)" },
+  show: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transition: { duration: 0.8, ease } },
+};
 const cascade = (delayChildren = 0, staggerChildren = 0.08) => ({
   hidden: {},
   show: { transition: { delayChildren, staggerChildren } },
@@ -38,10 +50,49 @@ function Mark() {
   );
 }
 
+/* Payments that came back, rising beside the headline and passing in the ticker under the flow. */
+const risers = [
+  { who: "Dana R.", how: "first retry", amount: "+$59", side: "left", x: "2%", y: 396, delay: 0, hue: "lime" },
+  { who: "Okoro Studio", how: "new card", amount: "+$129", side: "left", x: "5%", y: 396, delay: -3, hue: "violet" },
+  { who: "M. Lindqvist", how: "text", amount: "+$59", side: "left", x: "0%", y: 396, delay: -6, hue: "teal" },
+  { who: "Brightwell Co.", how: "first retry", amount: "+$249", side: "right", x: "3%", y: 396, delay: -1.5, hue: "lime" },
+  { who: "T. Nakamura", how: "second retry", amount: "+$19", side: "right", x: "0%", y: 396, delay: -4.5, hue: "lime" },
+  { who: "Atelier Nord", how: "new card", amount: "+$89", side: "right", x: "6%", y: 396, delay: -7.5, hue: "violet" },
+];
+const recovered = [
+  ...risers,
+  { who: "J. Ferreira", how: "first retry", amount: "+$39", hue: "lime" },
+  { who: "Calder & Finch", how: "email", amount: "+$149", hue: "teal" },
+  { who: "Sana K.", how: "new card", amount: "+$12", hue: "violet" },
+  { who: "Halvorsen AS", how: "first retry", amount: "+$499", hue: "lime" },
+];
+function Ticker() {
+  return (
+    <div className="ticker mono" aria-hidden="true">
+      <div className="ticker-track">
+        {[0, 1].map((n) => (
+          <p key={n}>
+            {recovered.map((r) => (
+              <span key={r.who} data-kind={r.hue === "violet" ? "card" : r.hue === "teal" ? "text" : "retry"}>
+                <b>{r.amount}</b> {r.who} · {r.how}
+              </span>
+            ))}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Hero() {
   const reduce = usePrefersReducedMotion();
   return (
     <section className="hero" id="top">
+      <div className="aurora" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
       <div className="plus" aria-hidden="true" />
       <motion.div className="wrap" variants={cascade(0.15, 0.09)} initial="hidden" animate="show">
         <div className="hero-copy">
@@ -87,6 +138,17 @@ function Hero() {
               Test the flow
             </Button>
           </motion.div>
+          <motion.div className="rise" variants={rise} aria-hidden="true">
+            {risers.map((r) => (
+              <span
+                key={r.who}
+                data-side={r.side}
+                style={{ "--x": r.x, "--y": `${r.y}px`, "--delay": `${r.delay}s`, "--hue": `var(--${r.hue})` } as React.CSSProperties}
+              >
+                <b>{r.amount}</b> {r.who} · {r.how}
+              </span>
+            ))}
+          </motion.div>
         </div>
         <motion.div
           className="stage"
@@ -105,9 +167,10 @@ function Hero() {
 
 /* Each decline reason gets its own play, shown on a fourteen-day line. */
 type Step = { day: number; kind: "retry" | "email" | "text" | "card" | "pause" };
-const reasons: { id: string; label: string; share: number; play: string; text: string; marks: Step[] }[] = [
+const reasons: { id: string; hue: string; label: string; share: number; play: string; text: string; marks: Step[] }[] = [
   {
     id: "funds",
+    hue: "var(--coral)",
     label: "Not enough funds",
     share: 44,
     play: "Retry on payday",
@@ -119,6 +182,7 @@ const reasons: { id: string; label: string; share: number; play: string; text: s
   },
   {
     id: "expired",
+    hue: "var(--amber)",
     label: "Card expired",
     share: 21,
     play: "Fetch the new card",
@@ -127,6 +191,7 @@ const reasons: { id: string; label: string; share: number; play: string; text: s
   },
   {
     id: "bank",
+    hue: "var(--violet)",
     label: "Declined by the bank",
     share: 18,
     play: "Try a calmer hour",
@@ -139,6 +204,7 @@ const reasons: { id: string; label: string; share: number; play: string; text: s
   },
   {
     id: "limit",
+    hue: "var(--teal)",
     label: "Card limit reached",
     share: 11,
     play: "Wait for the new cycle",
@@ -150,6 +216,7 @@ const reasons: { id: string; label: string; share: number; play: string; text: s
   },
   {
     id: "blocked",
+    hue: "var(--pink)",
     label: "Card lost or blocked",
     share: 6,
     play: "Skip the retries",
@@ -177,17 +244,17 @@ function Reasons() {
     <div className="reasons">
       <div className="reason-list" role="group" aria-label="Decline reasons">
         {reasons.map((r, i) => (
-          <button key={r.id} type="button" aria-pressed={active === i} onClick={() => setActive(i)}>
+          <button key={r.id} type="button" aria-pressed={active === i} onClick={() => setActive(i)} style={{ "--hue": r.hue } as React.CSSProperties}>
             {active === i && <Pill id="reason-pill" className="reason-pill" />}
             <span>{r.label}</span>
             <span className="reason-bar" aria-hidden="true">
               <i style={{ width: `${(r.share / 44) * 100}%` }} />
             </span>
-            <b className="mono">{r.share}%</b>
+            <b>{r.share}%</b>
           </button>
         ))}
       </div>
-      <div className="reason-card" aria-live="polite">
+      <div className="reason-card" aria-live="polite" style={{ "--hue": reason.hue } as React.CSSProperties}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={reason.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
             <p className="eyebrow mono">The play</p>
@@ -272,6 +339,17 @@ function Voice() {
           </motion.div>
         </AnimatePresence>
       </div>
+      <ul className="mail-log mono" aria-hidden="true">
+        <li>
+          <span>Fri 09:02</span> Sent
+        </li>
+        <li>
+          <span>Fri 09:14</span> Opened
+        </li>
+        <li data-done="true">
+          <span>Fri 09:15</span> Card updated
+        </li>
+      </ul>
     </div>
   );
 }
@@ -517,9 +595,10 @@ export default function Lapse() {
 
       <main id="main">
         <Hero />
+        <Ticker />
 
         <section className="band">
-          <div className="wrap">
+          <Reveal className="wrap">
             <dl className="stats">
               <div>
                 <dt>
@@ -540,42 +619,52 @@ export default function Lapse() {
                 <dd>customers saved before a single email is sent</dd>
               </div>
             </dl>
-          </div>
+          </Reveal>
         </section>
 
         <section className="section" id="why">
           <div className="wrap">
-            <div className="head split">
+            <Reveal className="head split">
               <div>
-                <p className="eyebrow mono">Why payments fail</p>
-                <h2>A decline is a reason, not a verdict.</h2>
+                <p className="eyebrow mono">
+                  <b>01</b> Why payments fail
+                </p>
+                <h2>
+                  A decline is a reason, <em>not a verdict.</em>
+                </h2>
               </div>
               <p className="lede">Most billing tools answer every decline the same way: three blind retries and a stern email. Lapse reads the code and picks the play.</p>
-            </div>
-            <Reasons />
+            </Reveal>
+            <Reveal delay={0.1}>
+              <Reasons />
+            </Reveal>
           </div>
         </section>
 
         <section className="section" id="features">
           <div className="wrap">
-            <div className="head">
-              <p className="eyebrow mono">Features</p>
-              <h2>Quiet when it works. Polite when it does not.</h2>
-            </div>
-            <div className="bento">
-              <article className="tile tile-wide">
+            <Reveal className="head">
+              <p className="eyebrow mono">
+                <b>02</b> Features
+              </p>
+              <h2>
+                Quiet when it works. <em>Polite when it does not.</em>
+              </h2>
+            </Reveal>
+            <motion.div className="bento" variants={cascade(0, 0.1)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.12 }}>
+              <motion.article className="tile tile-wide" variants={tileIn}>
                 <div>
                   <h3>Retries land when the money does</h3>
                   <p>Lapse keeps a map of when your approvals are highest, per bank and per customer, and aims every retry at the brightest cell.</p>
                 </div>
                 <Heatmap />
-              </article>
-              <article className="tile tile-tall">
+              </motion.article>
+              <motion.article className="tile tile-tall" variants={tileIn}>
                 <h3>Emails in your voice</h3>
                 <p>One message, one button, no login. Choose how it sounds.</p>
                 <Voice />
-              </article>
-              <article className="tile">
+              </motion.article>
+              <motion.article className="tile" variants={tileIn}>
                 <h3>New card, same customer</h3>
                 <p>When a bank reissues a card, Lapse picks up the new number from the network.</p>
                 <div className="cards" aria-hidden="true">
@@ -589,8 +678,8 @@ export default function Lapse() {
                     <small className="mono">08/30</small>
                   </p>
                 </div>
-              </article>
-              <article className="tile">
+              </motion.article>
+              <motion.article className="tile tile-coral" variants={tileIn}>
                 <h3>A pause, not a goodbye</h3>
                 <p>When nothing works, the plan sleeps. One tap wakes it up with everything in place.</p>
                 <p className="grace" aria-hidden="true">
@@ -599,8 +688,8 @@ export default function Lapse() {
                   </b>
                   <span>days of access before a plan is paused</span>
                 </p>
-              </article>
-              <article className="tile tile-lime">
+              </motion.article>
+              <motion.article className="tile tile-lime" variants={tileIn}>
                 <div>
                   <h3>Every dollar, accounted for</h3>
                   <p>Each recovered payment is listed with the step that brought it back, so finance can check the fee to the cent.</p>
@@ -616,31 +705,41 @@ export default function Lapse() {
                     <span>M. Lindqvist · text</span> <b>+$59</b>
                   </li>
                 </ul>
-              </article>
-            </div>
+              </motion.article>
+            </motion.div>
           </div>
         </section>
 
         <section className="section" id="calculator">
           <div className="wrap">
-            <div className="head">
-              <p className="eyebrow mono">Calculator</p>
-              <h2>What failed renewals cost you in a year.</h2>
-            </div>
-            <Calculator />
+            <Reveal className="head">
+              <p className="eyebrow mono">
+                <b>03</b> Calculator
+              </p>
+              <h2>
+                What failed renewals <em>cost you</em> in a year.
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <Calculator />
+            </Reveal>
           </div>
         </section>
 
         <section className="section" id="pricing">
           <div className="wrap pricing">
-            <div className="head">
-              <p className="eyebrow mono">Pricing</p>
-              <h2>Paid when you are.</h2>
+            <Reveal className="head">
+              <p className="eyebrow mono">
+                <b>04</b> Pricing
+              </p>
+              <h2>
+                Paid when <em>you are.</em>
+              </h2>
               <p className="lede">Prices are invented for this concept. Nothing is billed.</p>
-            </div>
-            <div className="plans">
+            </Reveal>
+            <motion.div className="plans" variants={cascade(0, 0.12)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }}>
               {plans.map((p) => (
-                <article className="plan" key={p.name} data-featured={p.featured}>
+                <motion.article className="plan" key={p.name} data-featured={p.featured} variants={tileIn}>
                   <p className="plan-name">{p.name}</p>
                   <p className="price">
                     {p.price} <span>{p.note}</span>
@@ -655,19 +754,25 @@ export default function Lapse() {
                   <Button variant={p.featured ? "default" : "outline"} onClick={start}>
                     {p.featured ? "Start recovering" : "Talk to us"}
                   </Button>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
         <section className="section" id="faq">
           <div className="wrap faq-grid">
-            <div className="head">
-              <p className="eyebrow mono">FAQ</p>
-              <h2>Before you connect your billing.</h2>
-            </div>
-            <Faq items={faq} />
+            <Reveal className="head">
+              <p className="eyebrow mono">
+                <b>05</b> FAQ
+              </p>
+              <h2>
+                Before you connect <em>your billing.</em>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <Faq items={faq} />
+            </Reveal>
           </div>
         </section>
       </main>

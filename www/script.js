@@ -124,7 +124,12 @@
       );
       status.textContent = `${shown} of ${cards.length} shown`;
       empty.hidden = shown > 0;
-      if (strip) strip.hidden = shown < 7;
+      if (strip) {
+        // Keep the Pro strip after the sixth page that is shown, so a filter never leaves a lone card above it.
+        const visible = cards.filter((card) => !card.hidden);
+        strip.hidden = visible.length < 7;
+        if (!strip.hidden && visible[5].nextElementSibling !== strip) visible[5].after(strip);
+      }
       const next = new URLSearchParams();
       if (state.style !== "all") next.set("style", state.style);
       if (state.theme !== "any") next.set("theme", state.theme);

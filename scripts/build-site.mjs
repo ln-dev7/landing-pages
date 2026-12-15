@@ -22,7 +22,7 @@ import { createHash } from "node:crypto";
 
 const www = join(dirname(fileURLToPath(import.meta.url)), "..", "www");
 const check = process.argv.includes("--check");
-const ASSETS = 20; // raise to make browsers fetch styles.css and script.js again
+const ASSETS = 21; // raise to make browsers fetch styles.css and script.js again
 
 const load = (file) => {
   const window = {};
@@ -148,7 +148,7 @@ const header = (current) => {
     link(REPO, `GitHub ${icon.out}`, "", ` ${ext}`),
   ];
   const cta = pro
-    ? `<a class="button button--primary" href="${esc(pro.url)}" ${ext}><span class="wide-only">Get&nbsp;</span>Pro ${icon.out}</a>`
+    ? `<a class="button button--primary" href="${esc(pro.url)}" ${ext}><span><span class="wide-only">Get </span>Pro</span> ${icon.out}</a>`
     : `<a class="button button--primary" href="${SPONSOR}" ${ext}>Sponsor</a>`;
   return `
     <a class="skip" href="#main">Skip to content</a>

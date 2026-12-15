@@ -1039,8 +1039,8 @@ a.tag--pro:hover {
     box-shadow 0.2s;
 }
 .segmented button[aria-pressed="true"] {
-  background: var(--surface);
-  box-shadow: 0 1px 3px rgb(var(--shadow) / 0.18);
+  background: var(--ink);
+  color: var(--bg);
 }
 .status {
   font-family: var(--mono);

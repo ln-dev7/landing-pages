@@ -71,13 +71,13 @@ window.PROJECTS = [
     direction: "Lime slabs on green-black",
     group: "editorial",
     description:
-      "Payment recovery for subscriptions on a dark page where recovered money is lime. The headline strikes out lost and writes recovered, then a working flow runs its own test: change the retry day, select a step and the recovered amount follows.",
+      "Payment recovery for subscriptions on a dark page where recovered money is lime. There is no header bar: the sections sit on a line that fills up as you read. The headline strikes out lost and writes recovered, then a working flow runs its own test.",
     short: "Every failed payment, recovered.",
     type: "Mona Sans, Azeret Mono",
     signature: "A recovery flow that runs its own test, and a wordmark that fills up in lime",
     colors: ["#090A09", "#F1F1EE", "#C8F560", "#A48BFF"],
     stack: ["Next.js 16", "Tailwind CSS 4", "shadcn/ui", "Motion"],
-    image: "showcase/lapse.jpg",
+    image: "showcase/lapse.jpg?v=2",
     url: "https://lapse-lndev.vercel.app",
   },
   {
@@ -93,7 +93,7 @@ window.PROJECTS = [
     signature: "No header: a dial of section labels turns as you scroll",
     colors: ["#08080D", "#F2F1EC", "#FF4D2E", "#7B6CFF"],
     stack: ["Next.js 16", "Tailwind CSS 4", "shadcn/ui", "Motion"],
-    image: "showcase/tock.jpg",
+    image: "showcase/tock.jpg?v=2",
     url: "https://tock-lndev.vercel.app",
   },
   {

@@ -36,3 +36,7 @@ Tock and Lapse were redesigned on December 15, 2026 (more colour, larger type, m
 - Covers: `tock.jpg`, `lapse.jpg`, 1920 × 1080 JPEG, captured at 1600 × 900 after the intro animations (Lapse after its first test run) and placed in the same browser frame as the other showcases.
 - Page checks cover desktop, tablet and a 390 px mobile view without horizontal overflow, every interactive demo, Tock's dial (scroll, click, keyboard, labels on their marks), Lapse's mobile menu, the 404 page and reduced motion, with no browser errors.
 - The collection order changed the same day; checks cover all 34 cards in the new order, the three filters and the featured stack.
+
+Lapse lost its header bar later that day (a floating island with the sections on a line that fills up) and `lapse.jpg` was captured again the same way.
+
+Covers are cached by browsers for a week (`vercel.json`). When a cover is replaced under the same file name, add or raise `?v=` on its `image` in `projects.js`, as done for `tock.jpg?v=2` and `lapse.jpg?v=2`, so returning visitors get the new one.

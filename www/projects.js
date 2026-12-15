@@ -533,4 +533,4 @@ window.PROJECTS.sort((a, b) => (a.group === "immersive") - (b.group === "immersi
  * The four pages shown on the home page, in this order. Everything else lives on /collection.
  * Change a slug here to change the selection.
  */
-window.FEATURED = ["kudo", "keel", "knot", "offcut"];
+window.FEATURED = ["keel", "hum", "argot", "plumb"];

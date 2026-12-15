@@ -422,20 +422,26 @@ number-flow-react {
   color: var(--ink);
 }
 
-/* Header */
-.header {
-  position: sticky;
-  top: 0;
+/* Navigation: no header bar. An island floats over the page; the sections sit on a recovery line that fills up as you read. */
+.island {
+  position: fixed;
+  top: 14px;
+  left: 50%;
   z-index: 40;
-  background: #090a09d9;
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid #ffffff0a;
-}
-.header-in {
+  translate: -50% 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 68px;
+  gap: clamp(18px, 2.6vw, 36px);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  height: 58px;
+  padding: 0 9px 0 20px;
+  border-radius: 99px;
+  background: #121312d1;
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 1px #ffffff21,
+    0 22px 44px -22px #000;
 }
 .brand {
   display: inline-flex;
@@ -449,22 +455,129 @@ number-flow-react {
   width: 23px;
   height: 23px;
 }
-.nav-links {
+.trail {
   display: flex;
-  gap: 30px;
-  font-size: 15px;
+  align-items: center;
+  font-size: 14.5px;
 }
-.nav-links a {
+.trail a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
   color: var(--muted);
-  transition: color 0.2s;
+  white-space: nowrap;
+  transition: color 0.25s;
 }
-.nav-links a:hover {
+/* The stretch of line that leads to a step turns lime once the step is reached. */
+.trail a + a {
+  margin-left: 10px;
+  padding-left: 34px;
+}
+.trail a + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 24px;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  transition: background 0.35s;
+}
+.trail i,
+.trail-mini i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #ffffff59;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s,
+    scale 0.4s cubic-bezier(0.3, 1.5, 0.4, 1);
+}
+.trail a:hover {
   color: var(--ink);
+}
+.trail a[data-state] {
+  color: var(--ink-2);
+}
+.trail a[data-state="now"] {
+  color: var(--ink);
+}
+.trail a[data-state]::before,
+.trail-mini i[data-state]::before {
+  background: var(--lime);
+}
+.trail a[data-state] i,
+.trail-mini i[data-state] {
+  background: var(--lime);
+  box-shadow: none;
+}
+.trail a[data-state="now"] i,
+.trail-mini i[data-state="now"] {
+  box-shadow:
+    0 0 0 4px #c8f56033,
+    0 0 14px var(--lime);
+  scale: 1.15;
+}
+/* On small screens the line keeps its dots, and the menu carries the names. */
+.trail-mini {
+  display: none;
+  align-items: center;
+}
+.trail-mini i {
+  position: relative;
+  width: 7px;
+  height: 7px;
+}
+.trail-mini i + i {
+  margin-left: 16px;
+}
+.trail-mini i + i::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 3px);
+  top: 50%;
+  width: 10px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--line-strong);
+  transition: background 0.35s;
 }
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 6px;
+}
+.island .text-button {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 99px;
+}
+.island .ui-button {
+  border-radius: 99px;
+}
+@media (max-width: 1060px) {
+  .island {
+    width: calc(100% - 24px);
+    justify-content: space-between;
+    padding-left: 18px;
+  }
+  .trail,
+  .island .text-button {
+    display: none;
+  }
+  .trail-mini {
+    display: flex;
+  }
+  .menu-button {
+    display: grid;
+    border-radius: 99px;
+  }
 }
 
 /* Hero: a centred headline that strikes "lost" and writes "recovered", over light the colour of money */
@@ -472,7 +585,7 @@ number-flow-react {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(44px, 6vw, 84px) 0 clamp(48px, 6vw, 88px);
+  padding: clamp(118px, 6vw + 74px, 158px) 0 clamp(48px, 6vw, 88px);
 }
 .aurora {
   position: absolute;

@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import NumberFlow from "@number-flow/react";
 import { AnimatePresence, MotionConfig, motion, useInView } from "motion/react";
 import { ArrowRight, ArrowUpRight, Check, CreditCard, Mail, MessageSquare, Pause, RefreshCw } from "lucide-react";
@@ -14,7 +14,33 @@ const links = [
   { href: "#features", label: "Features" },
   { href: "#calculator", label: "Calculator" },
   { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "FAQ" },
 ];
+const sectionIds = links.map((l) => l.href.slice(1));
+/* Which section is being read: the last one whose top has passed the upper third of the window (-1 above the first). */
+function useReached(ids: string[]) {
+  const [reached, setReached] = useState(-1);
+  useEffect(() => {
+    const update = () => {
+      const line = window.innerHeight * 0.35;
+      let current = -1;
+      ids.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = i;
+      });
+      setReached(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [ids]);
+  return reached;
+}
+const stateOf = (i: number, reached: number) => (i < reached ? "done" : i === reached ? "now" : undefined);
 const start = () => concept("Lapse", "There is no account to create. Change the retry day in the flow and run the test instead.");
 const ease = [0.2, 0.7, 0.2, 1] as const;
 const usd = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
@@ -548,39 +574,40 @@ function Footer() {
 
 export default function Lapse() {
   const [menu, setMenu] = useState(false);
+  const reached = useReached(sectionIds);
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <motion.header
-        className="header"
-        initial={{ opacity: 0, y: -14, filter: "blur(8px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 0.6, ease }}
-      >
-        <div className="wrap header-in">
-          <a href="#top" className="brand">
-            <Mark /> Lapse
-          </a>
-          <nav className="nav-links" aria-label="Main">
-            {links.map((l) => (
-              <a key={l.href} href={l.href}>
-                {l.label}
-              </a>
-            ))}
-          </nav>
-          <div className="nav-right">
-            <button type="button" className="text-button nav-extra" onClick={start}>
-              Sign in
-            </button>
-            <Button size="sm" className="nav-extra" onClick={start}>
-              Start recovering
-            </Button>
-            <button type="button" className="menu-button" aria-label="Open menu" onClick={() => setMenu(true)}>
-              <span />
-            </button>
-          </div>
+      {/* No header bar: an island floats over the page, and the sections sit on a recovery line that fills up as you read. */}
+      <motion.header className="island" initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>
+        <a href="#top" className="brand">
+          <Mark /> Lapse
+        </a>
+        <nav className="trail" aria-label="Main">
+          {links.map((l, i) => (
+            <a key={l.href} href={l.href} data-state={stateOf(i, reached)} aria-current={i === reached ? "true" : undefined}>
+              <i aria-hidden="true" />
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <span className="trail-mini" aria-hidden="true">
+          {links.map((l, i) => (
+            <i key={l.href} data-state={stateOf(i, reached)} />
+          ))}
+        </span>
+        <div className="nav-right">
+          <button type="button" className="text-button nav-extra" onClick={start}>
+            Sign in
+          </button>
+          <Button size="sm" className="nav-extra" onClick={start}>
+            Start recovering
+          </Button>
+          <button type="button" className="menu-button" aria-label="Open menu" onClick={() => setMenu(true)}>
+            <span />
+          </button>
         </div>
       </motion.header>
       <MobileMenu

@@ -11,6 +11,10 @@ pnpm dev --port 3209
 
 Next.js · React · Tailwind CSS · fully customized shadcn/ui (Base UI). The flow steps, retry setting, switch, decline reasons, email tone, calculator sliders, FAQ and mobile navigation work with the keyboard. Motion respects reduced-motion preferences. Fonts are local.
 
+## No header bar
+
+There is no header bar. The navigation is an island that floats over the page: the logo, the sections and the call to action in one capsule. The sections sit on a recovery line, a dot per section joined by a line, and the line fills in lime as you read: sections already read keep a lime dot, the current one glows. On smaller screens the island keeps the dots as a progress line and a menu button opens the section names.
+
 ## Interactive demo
 
 The page loads in stages: the headline arrives word by word, “lost” is struck through and “recovered” takes its place, then the flow window rises and runs a first test on its own. Recovered payments rise beside the headline on wide screens and pass in a ticker under the flow.

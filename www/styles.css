@@ -408,33 +408,54 @@ a.tag--pro:hover {
   align-items: center;
   text-align: center;
 }
-.hero__chip {
+.hero__proof {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 9px;
-  padding: 6px 14px;
-  border-radius: 99px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  font-family: var(--mono);
-  font-size: 12.5px;
+  gap: 12px;
+  font-size: 14.5px;
   color: var(--muted);
+  transition: color 0.2s;
 }
-.hero__chip i {
-  width: 8px;
-  height: 8px;
+.hero__proof:hover {
+  color: var(--ink);
+}
+.hero__proof b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.hero__faces {
+  display: flex;
+}
+.hero__faces img {
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-halo);
+  border: 2px solid var(--bg);
+  background: var(--chip);
+  object-fit: cover;
+}
+.hero__faces img + img {
+  margin-left: -9px;
 }
 .hero h1 {
-  margin-top: 26px;
+  margin-top: 22px;
   max-width: 15ch;
-  font-size: clamp(40px, 6.4vw, 88px);
+  font-size: clamp(40px, 5.6vw, 80px);
   font-weight: 600;
-  line-height: 0.98;
+  line-height: 1;
   letter-spacing: -0.05em;
   text-wrap: balance;
+}
+@media (min-width: 760px) {
+  /* Two lines: the claim, then its twist. */
+  .hero h1 {
+    max-width: none;
+  }
+  .hero h1 em {
+    display: block;
+    white-space: nowrap;
+  }
 }
 .hero h1 em {
   font-style: normal;
@@ -1411,6 +1432,9 @@ a.tag--pro:hover {
     padding-top: 36px;
     align-items: flex-start;
     text-align: left;
+  }
+  .hero__proof {
+    align-items: flex-start;
   }
   .hero__actions {
     align-self: stretch;

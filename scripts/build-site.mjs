@@ -22,7 +22,7 @@ import { createHash } from "node:crypto";
 
 const www = join(dirname(fileURLToPath(import.meta.url)), "..", "www");
 const check = process.argv.includes("--check");
-const ASSETS = 21; // raise to make browsers fetch styles.css and script.js again
+const ASSETS = 22; // raise to make browsers fetch styles.css and script.js again
 
 const load = (file) => {
   const window = {};
@@ -38,6 +38,12 @@ const pro = (() => {
 const SITE = "https://free.shadcnpages.dev";
 const REPO = "https://github.com/ln-dev7/landing-pages";
 const TREE = `${REPO}/tree/master/landing-pages/`;
+
+// GitHub stars shown above the headline. `count` is the figure on the day of the last build (the page refreshes it
+// from the GitHub API when it can); `faces` are the GitHub user ids of five people who starred the repository, whose
+// avatars are loaded from GitHub so they follow any change their owner makes.
+const STARS = { count: 391, faces: [1428407, 17967465, 103899892, 103237662, 329699502] };
+const starsLabel = (n) => `${(Math.floor(n / 10) * 10).toLocaleString("en-US")}+`;
 const SPONSOR = "https://lndev.mychariow.shop/prd_3cu1s0";
 const GUIDE = `${REPO}/blob/master/CONTRIBUTING.md`;
 const KEYWORDS =
@@ -288,7 +294,10 @@ const home = () => {
   <body>${header("home")}
     <main id="main">
       <section class="wrap hero" aria-labelledby="hero-title">
-        <p class="hero__chip"><i></i>${total} landing pages · free and open source</p>
+        <a class="hero__proof" href="${REPO}/stargazers" ${ext}>
+          <span class="hero__faces" aria-hidden="true">${STARS.faces.map((id) => `<img src="https://avatars.githubusercontent.com/u/${id}?s=80&v=4" alt="" width="36" height="36" decoding="async" referrerpolicy="no-referrer" />`).join("")}</span>
+          <span>Starred by <b data-stars>${starsLabel(STARS.count)}</b> developers on GitHub</span>
+        </a>
         <h1 id="hero-title">Shadcn landing pages <em>that don't look like shadcn.</em></h1>
         <p class="hero__lede">Free Next.js pages, each with its own art direction and an AGENTS.md, so you or your coding agent can make it yours.</p>
         <div class="hero__actions">

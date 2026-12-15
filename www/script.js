@@ -51,6 +51,33 @@
 
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
+  // GitHub stars: the page ships with the count of its last build, and catches up when the API answers.
+  const stars = $("[data-stars]");
+  if (stars) {
+    const show = (n) => {
+      if (n > parseInt(stars.textContent.replace(/\D/g, ""), 10)) {
+        stars.textContent = `${(Math.floor(n / 10) * 10).toLocaleString("en-US")}+`;
+      }
+    };
+    let known = 0;
+    try {
+      known = Number(sessionStorage.getItem("stars")) || 0;
+    } catch {}
+    if (known) show(known);
+    else {
+      fetch("https://api.github.com/repos/ln-dev7/landing-pages")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((repo) => {
+          if (!repo || !repo.stargazers_count) return;
+          show(repo.stargazers_count);
+          try {
+            sessionStorage.setItem("stars", repo.stargazers_count);
+          } catch {}
+        })
+        .catch(() => {});
+    }
+  }
+
   /* An old link to a card on the home page (lp.lndev.me/#kudo) lands on that page's own address. */
   const wanted = decodeURIComponent(location.hash.slice(1));
   const slugs = ($('meta[name="lp-slugs"]')?.content || "").split(",");

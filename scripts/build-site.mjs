@@ -22,7 +22,7 @@ import { createHash } from "node:crypto";
 
 const www = join(dirname(fileURLToPath(import.meta.url)), "..", "www");
 const check = process.argv.includes("--check");
-const ASSETS = 22; // raise to make browsers fetch styles.css and script.js again
+const ASSETS = 23; // raise to make browsers fetch styles.css and script.js again
 
 const load = (file) => {
   const window = {};
@@ -575,7 +575,7 @@ const community = () =>
         <a class="button" href="${GUIDE}" ${ext}>Read the guide ${icon.out}</a>
       </div>
       <noscript><p class="empty">Turn on JavaScript to see the community pages, or browse the <a href="${REPO}/tree/master/community">community folder on GitHub</a>.</p></noscript>
-    </main>${footer()}${scripts('\n    <script src="/community.js?v=2" defer></script>\n    <script src="/community-page.js?v=2" defer></script>')}`;
+    </main>${footer()}${scripts('\n    <script src="/community.js?v=3" defer></script>\n    <script src="/community-page.js?v=3" defer></script>')}`;
 
 const notFound = () =>
   head({ title: "Page not found — Shadcn Pages Free", description: "This page is not part of Shadcn Pages Free.", path: "/404", robots: "noindex" }) +

@@ -1314,6 +1314,15 @@ a.tag--pro:hover {
   font-weight: 500;
   color: var(--ink);
 }
+.byline span a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+.byline span a:hover {
+  text-decoration-color: currentColor;
+}
 .card__placeholder {
   display: grid;
   place-items: center;

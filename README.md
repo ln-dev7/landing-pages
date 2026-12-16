@@ -122,6 +122,11 @@ Publishing a merged community page (maintainer):
 3. Add its entry at the top of `window.COMMUNITY` in `www/community.js` (the fields are documented at the top of the
    file). The page sorts, numbers and counts entries by itself, and shows an empty state while the list is empty.
 
+When the maintainer reworks a contribution instead of merging it as it is, the entry gets a `redesign` field and the card
+reads "Original concept by <author>, redesign by LN". The first two community pages work this way: **Inkling** (a
+journal that asks one question a day) and **Lull** (a bedtime wind-down app), redesigned by LN from Miguel Fosso's
+pull request #3.
+
 ## Need the whole site?
 
 **[Shadcn Pages Pro](https://shadcnpages.dev)** is the paid side: complete multi-page website templates built the same

@@ -22,6 +22,14 @@
   const entries = (window.COMMUNITY || [])
     .filter((p) => p && p.slug && p.name && p.author && p.author.name && p.author.github)
     .sort((a, b) => String(b.added || "").localeCompare(String(a.added || "")));
+  const avatar = (profile) => `<img src="${profile}.png?size=64" alt="" width="22" height="22" loading="lazy" decoding="async">`;
+  // A page the maintainer reworked credits both: the author's concept, then the redesign.
+  const byline = (p, profile) =>
+    p.redesign && p.redesign.name
+      ? `<p class="byline">${avatar(profile)}<span>Original concept by <a href="${profile}" ${ext}><strong>${esc(p.author.name)}</strong></a>, redesign by ${
+          p.redesign.url ? `<a href="${esc(p.redesign.url)}" ${ext}><strong>${esc(p.redesign.name)}</strong></a>` : `<strong>${esc(p.redesign.name)}</strong>`
+        }</span></p>`
+      : `<a class="byline" href="${profile}" ${ext}>${avatar(profile)}<span>by <strong>${esc(p.author.name)}</strong> @${esc(p.author.github)}</span></a>`;
   const list = document.querySelector("#community-projects");
   const empty = document.querySelector("#community-empty");
   if (!entries.length) {
@@ -41,7 +49,7 @@
         <a class="card__media" href="${esc(live)}" ${ext} aria-label="${esc(p.name)}, live preview">${media}</a>
         <div class="card__row"><h2 class="card__name"><a href="${esc(live)}" ${ext}>${esc(p.name)}</a></h2><a class="card__go" href="${esc(source)}" ${ext} aria-label="${esc(p.name)}, source code">Code ${out}</a></div>
         ${p.category ? `<p class="card__cat">${esc(p.category)}</p>` : ""}
-        <a class="byline" href="${profile}" ${ext}><img src="${profile}.png?size=64" alt="" width="22" height="22" loading="lazy" decoding="async"><span>by <strong>${esc(p.author.name)}</strong> @${esc(p.author.github)}</span></a>
+        ${byline(p, profile)}
       </article>`;
     })
     .join("");

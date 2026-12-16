@@ -6,9 +6,11 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const folders = readdirSync(join(root, 'landing-pages'), { withFileTypes: true })
+const projectsIn = parent => readdirSync(join(root, parent), { withFileTypes: true })
   .filter(entry => entry.isDirectory())
-  .map(entry => `landing-pages/${entry.name}`).concat('www');
+  .map(entry => `${parent}/${entry.name}`);
+// Every landing page, every community page and the site are separate Vercel projects.
+const folders = [...projectsIn('landing-pages'), ...projectsIn('community'), 'www'];
 const commands = new Map(folders.map(folder => {
   const config = JSON.parse(readFileSync(join(root, folder, 'vercel.json'), 'utf8'));
   assert.equal(typeof config.ignoreCommand, 'string', `${folder}: missing ignoreCommand`);

@@ -65,6 +65,20 @@ const luminance = (hex) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+/* Search results show about 60 characters of a title and 160 of a description: take the longest version that fits. */
+const fit = (max, ...versions) => versions.find((v) => v.length <= max) || versions[versions.length - 1];
+/* Width and height of a JPEG or PNG, for og:image:width and og:image:height. */
+const size = (file) => {
+  const b = readFileSync(file);
+  if (b[0] === 0x89 && b[1] === 0x50) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  for (let i = 2; i < b.length - 9; ) {
+    if (b[i] !== 0xff) return null;
+    const marker = b[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  return null;
+};
 for (const p of projects) {
   p.theme = luminance(p.colors[0]) < 0.2 ? "dark" : "light";
   p.live = p.url || `https://${p.slug}-lndev.vercel.app`;
@@ -146,7 +160,10 @@ const head = ({ title, description, path, image = "/media/og-image.jpg", imageAl
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:image" content="${SITE}${image.split("?")[0]}" />
-    <meta property="og:image:alt" content="${esc(imageAlt || "Shadcn Pages Free, the open-source shadcn/ui landing page collection by LN")}" />
+${(() => {
+      const dims = existsSync(join(www, image.split("?")[0])) ? size(join(www, image.split("?")[0])) : null;
+      return dims ? `    <meta property="og:image:width" content="${dims[0]}" />\n    <meta property="og:image:height" content="${dims[1]}" />\n` : "";
+    })()}    <meta property="og:image:alt" content=""${esc(imageAlt || "Shadcn Pages Free, the open-source shadcn/ui landing page collection by LN")}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
@@ -283,7 +300,7 @@ const home = () => {
   };
   return (
     head({
-      title: "Shadcn Pages Free — Open-source shadcn/ui landing page templates",
+      title: "Free shadcn/ui landing page templates | Shadcn Pages Free",
       description,
       path: "/",
       extra: `\n    <meta name="lp-slugs" content="${projects.map((p) => p.slug).join(",")}" />\n    <link rel="preload" as="image" href="${esc(covers[1].shot)}" />`,
@@ -393,7 +410,7 @@ ${pro ? proBlock() : ""}
 
 /* ---------- Collection ---------- */
 const collection = () => {
-  const description = `Every free template in the collection: ${total} open-source shadcn/ui landing pages built with Next.js and Tailwind CSS. Search, filter by style or theme, open a live preview, take the code.`;
+  const description = `${total} free, open-source shadcn/ui landing page templates built with Next.js and Tailwind CSS. Filter by style or theme, open a live preview, take the code.`;
   const cards = projects.map((p) => card(p));
   if (pro)
     cards.splice(
@@ -407,7 +424,7 @@ const collection = () => {
     );
   return (
     head({
-      title: "Collection — Shadcn Pages Free",
+      title: `Browse ${total} free shadcn/ui landing pages — Shadcn Pages`,
       description,
       path: "/collection",
       jsonLd: {
@@ -468,8 +485,13 @@ const detail = (p, i) => {
   const same = projects.filter((q) => q.group === p.group);
   const at = same.indexOf(p);
   const related = [...same.slice(at + 1), ...same.slice(0, at), ...more].filter((q, n, all) => q !== p && all.indexOf(q) === n).slice(0, 3);
-  const title = `${p.name} — free shadcn/ui landing page template | Shadcn Pages`;
-  const description = `${p.name}: ${lower(p.category)}. ${p.short} A free, open-source Next.js and shadcn/ui landing page with a live preview and the full source code.`;
+  const title = fit(60, `${p.name} — free shadcn/ui landing page template | Shadcn Pages`, `${p.name} — shadcn/ui landing page template | Shadcn Pages`, `${p.name} — free shadcn/ui landing page template`);
+  const description = fit(
+    160,
+    `${p.name}: ${lower(p.category)}. ${p.short} A free, open-source Next.js and shadcn/ui landing page with a live preview and the code.`,
+    `${p.name}: ${lower(p.category)}. ${p.short} Free Next.js and shadcn/ui landing page, live preview and code.`,
+    `${p.name}: ${lower(p.category)}. A free, open-source Next.js and shadcn/ui landing page with a live preview and the code.`,
+  );
   const host = new URL(p.live).host;
   return (
     head({
@@ -590,7 +612,7 @@ const communityCard = (p, heading = "h2") => `
 
 const communityPage = () =>
   head({
-    title: "Community — Shadcn Pages Free",
+    title: "Community shadcn/ui landing pages — Shadcn Pages Free",
     description: "Community landing pages for Shadcn Pages Free: open-source shadcn/ui landing pages made by other designers and developers, one pull request each.",
     path: "/community",
   }) +
@@ -629,8 +651,13 @@ const communityDetail = (p, i) => {
   const host = new URL(p.live).host;
   return (
     head({
-      title: `${p.name} — community shadcn/ui landing page | Shadcn Pages`,
-      description: `${p.name}${p.category ? `: ${lower(p.category)}` : ""}. ${p.short ? p.short + " " : ""}A free, open-source Next.js and shadcn/ui landing page from the Shadcn Pages community. ${credit}.`,
+      title: fit(60, `${p.name} — community shadcn/ui landing page | Shadcn Pages`, `${p.name} — community shadcn/ui landing page`),
+      description: fit(
+        160,
+        `${p.name}${p.category ? `: ${lower(p.category)}` : ""}. ${p.short ? p.short + " " : ""}Free shadcn/ui landing page from the community. ${credit}.`,
+        `${p.name}${p.category ? `: ${lower(p.category)}` : ""}. Free shadcn/ui landing page from the community. ${credit}.`,
+        `${p.name}${p.category ? `: ${lower(p.category)}` : ""}. A free shadcn/ui landing page from the Shadcn Pages community.`,
+      ),
       path: p.page,
       image: p.cover,
       imageAlt: `${p.name} home page${p.category ? `, ${lower(p.category)}` : ""}`,

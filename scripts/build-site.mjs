@@ -9,9 +9,9 @@
  * Sources of truth, all in www/ (pictures: showcase/<slug> is the cover, showcase/shots/<slug>.jpg the page alone):
  *   projects.js   the landing pages, in collection order, and the four shown on the home page
  *   pro.js        Shadcn Pages Pro: on or off, price, covers, free pages that have a full site
- *   community.js  community pages (rendered in the browser by community-page.js)
+ *   community.js  community pages, newest first (pictures: showcase/community/<slug>.jpg)
  *
- * Written here: index.html, collection.html, community.html, 404.html, landing-pages/<slug>.html,
+ * Written here: index.html, collection.html, community.html, 404.html, landing-pages/<slug>.html, community/<slug>.html,
  * sitemap.xml and site.webmanifest. Run it after any change to the data files or to this script.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
@@ -22,7 +22,7 @@ import { createHash } from "node:crypto";
 
 const www = join(dirname(fileURLToPath(import.meta.url)), "..", "www");
 const check = process.argv.includes("--check");
-const ASSETS = 23; // raise to make browsers fetch styles.css and script.js again
+const ASSETS = 24; // raise to make browsers fetch styles.css and script.js again
 
 const load = (file) => {
   const window = {};
@@ -80,6 +80,27 @@ for (const p of projects) {
   }
   p.shot = `/showcase/shots/${p.slug}.jpg?v=${createHash("sha1").update(readFileSync(shotFile)).digest("hex").slice(0, 8)}`;
   p.proUrl = pro && pro.fullSites[p.slug] ? `${pro.url}/templates/${pro.fullSites[p.slug]}` : null;
+}
+/* Community pages: made by others (or reworked by LN from someone's pull request), one page each on the site. */
+const COMMUNITY_TREE = `${REPO}/tree/master/community/`;
+const community = (load("community.js").COMMUNITY || [])
+  .filter((p) => p && p.slug && p.name && p.author && p.author.name && p.author.github)
+  .sort((a, b) => String(b.added || "").localeCompare(String(a.added || "")));
+for (const p of community) {
+  p.theme = p.colors && p.colors[0] ? (luminance(p.colors[0]) < 0.2 ? "dark" : "light") : "light";
+  p.live = p.url || `https://${p.slug}-lndev-community.vercel.app`;
+  p.source = p.source || COMMUNITY_TREE + p.slug;
+  p.page = `/community/${p.slug}`;
+  p.profile = `https://github.com/${encodeURIComponent(p.author.github)}`;
+  p.stack = p.stack || [];
+  // Community screenshots are the page alone already: the same file is the cover and the shot.
+  const file = join(www, p.image || `showcase/community/${p.slug}.jpg`);
+  if (!existsSync(file)) {
+    console.error(`Missing ${file.slice(www.length + 1)}: add a 1600×900 screenshot of ${p.name}.`);
+    process.exit(1);
+  }
+  p.cover = `/${file.slice(www.length + 1)}`;
+  p.shot = `${p.cover}?v=${createHash("sha1").update(readFileSync(file)).digest("hex").slice(0, 8)}`;
 }
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 const featured = featuredSlugs.map((s) => bySlug[s]).filter(Boolean);
@@ -206,11 +227,11 @@ const card = (p, heading = "h2") => `
             ${tags(p)}
           </article>`;
 
-const terminal = (p, { small = false, id = "commands", label = "Terminal" } = {}) => {
-  const commands = `git clone ${REPO}.git\ncd landing-pages/landing-pages/${p.slug}\npnpm install\npnpm dev`;
+const terminal = (p, { small = false, id = "commands", label = "Terminal", folder = "landing-pages" } = {}) => {
+  const commands = `git clone ${REPO}.git\ncd landing-pages/${folder}/${p.slug}\npnpm install\npnpm dev`;
   return `<div class="terminal${small ? " terminal--small" : ""}">
             <div class="terminal__bar"><span>${label}</span><button type="button" data-copy="${id}">Copy</button></div>
-            <pre id="${id}" data-commands="${esc(commands)}">${small ? "" : "<i># Get the collection</i>\n"}git clone ${REPO}.git\n${small ? "" : "\n<i># Pick a page and run it</i>\n"}cd landing-pages/landing-pages/<b>${esc(p.slug)}</b>\npnpm install\npnpm dev</pre>
+            <pre id="${id}" data-commands="${esc(commands)}">${small ? "" : "<i># Get the collection</i>\n"}git clone ${REPO}.git\n${small ? "" : "\n<i># Pick a page and run it</i>\n"}cd landing-pages/${folder}/<b>${esc(p.slug)}</b>\npnpm install\npnpm dev</pre>
           </div>`;
 };
 
@@ -549,7 +570,25 @@ const detail = (p, i) => {
 };
 
 /* ---------- Community and 404 ---------- */
-const community = () =>
+/* Who made it: the author, or the author's concept and the maintainer's redesign. */
+const byline = (p, { tag = "p" } = {}) => {
+  const face = `<img src="${p.profile}.png?size=64" alt="" width="22" height="22" loading="lazy" decoding="async">`;
+  const author = `<a href="${p.profile}" ${ext}><strong>${esc(p.author.name)}</strong></a>`;
+  const text =
+    p.redesign && p.redesign.name
+      ? `Original concept by ${author}, redesign by ${p.redesign.url ? `<a href="${esc(p.redesign.url)}" ${ext}><strong>${esc(p.redesign.name)}</strong></a>` : `<strong>${esc(p.redesign.name)}</strong>`}`
+      : `by ${author} @${esc(p.author.github)}`;
+  return `<${tag} class="byline">${face}<span>${text}</span></${tag}>`;
+};
+const communityCard = (p, heading = "h2") => `
+          <article class="card reveal" id="${esc(p.slug)}">
+            <a class="card__media" href="${p.page}" aria-label="${esc(p.name)}, ${esc(lower(p.category || "community page"))}">${shot(p)}</a>
+            <div class="card__row"><${heading} class="card__name"><a href="${p.page}">${esc(p.name)}</a></${heading}><a class="card__go" href="${esc(p.live)}" ${ext} aria-label="${esc(p.name)}, live preview">Preview ${icon.out}</a></div>
+            ${p.category ? `<p class="card__cat">${esc(p.category)}</p>` : ""}
+            ${byline(p)}
+          </article>`;
+
+const communityPage = () =>
   head({
     title: "Community — Shadcn Pages Free",
     description: "Community landing pages for Shadcn Pages Free: open-source shadcn/ui landing pages made by other designers and developers, one pull request each.",
@@ -567,15 +606,144 @@ const community = () =>
       <div class="rule">
         <p>One page per pull request. Original design, fictional brand, MIT code.</p>
         <a class="button button--primary" href="${GUIDE}" ${ext}>Contribute a page ${icon.out}</a>
-      </div>
-      <div class="grid" id="community-projects"></div>
-      <div class="empty" id="community-empty" hidden>
+      </div>${
+        community.length
+          ? `
+      <div class="grid">${community.map((p) => communityCard(p)).join("")}
+      </div>`
+          : `
+      <div class="empty">
         <h2>Yours could be the first.</h2>
         <p>Build an original landing page with Next.js and shadcn/ui, read the guide and open a pull request.</p>
         <a class="button" href="${GUIDE}" ${ext}>Read the guide ${icon.out}</a>
+      </div>`
+      }
+    </main>${footer()}${scripts()}`;
+
+/* ---------- One community page ---------- */
+const communityDetail = (p, i) => {
+  const previous = community[i - 1];
+  const next = community[i + 1];
+  const others = [...community.slice(i + 1), ...community.slice(0, i)].slice(0, 3);
+  const credit = p.redesign && p.redesign.name ? `Original concept by ${p.author.name}, redesign by ${p.redesign.name}` : `By ${p.author.name}`;
+  const host = new URL(p.live).host;
+  return (
+    head({
+      title: `${p.name} — community shadcn/ui landing page | Shadcn Pages`,
+      description: `${p.name}${p.category ? `: ${lower(p.category)}` : ""}. ${p.short ? p.short + " " : ""}A free, open-source Next.js and shadcn/ui landing page from the Shadcn Pages community. ${credit}.`,
+      path: p.page,
+      image: p.cover,
+      imageAlt: `${p.name} home page${p.category ? `, ${lower(p.category)}` : ""}`,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            name: `${p.name}, a shadcn/ui landing page`,
+            description: p.description || p.short || p.name,
+            url: SITE + p.page,
+            image: SITE + p.cover,
+            codeRepository: p.source,
+            programmingLanguage: "TypeScript",
+            runtimePlatform: "Next.js",
+            license: "https://opensource.org/licenses/MIT",
+            isAccessibleForFree: true,
+            author: [
+              { "@type": "Person", name: p.author.name, url: p.profile },
+              ...(p.redesign && p.redesign.name ? [{ "@type": "Person", name: p.redesign.name, ...(p.redesign.url ? { url: p.redesign.url } : {}) }] : []),
+            ],
+            isPartOf: { "@id": `${SITE}/#website` },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Shadcn Pages Free", item: `${SITE}/` },
+              { "@type": "ListItem", position: 2, name: "Community", item: `${SITE}/community` },
+              { "@type": "ListItem", position: 3, name: p.name, item: SITE + p.page },
+            ],
+          },
+        ],
+      },
+    }) +
+    `
+  <body>${header("community")}
+    <main id="main" class="wrap">
+      <div class="crumbs">
+        <nav aria-label="Breadcrumb"><a href="/community#${esc(p.slug)}">${icon.left} Community</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
+        <p class="crumbs__pager">${previous ? `<a href="${previous.page}">${icon.left} ${esc(previous.name)}</a>` : ""}${next ? `<a href="${next.page}">${esc(next.name)} ${icon.right}</a>` : ""}</p>
       </div>
-      <noscript><p class="empty">Turn on JavaScript to see the community pages, or browse the <a href="${REPO}/tree/master/community">community folder on GitHub</a>.</p></noscript>
-    </main>${footer()}${scripts('\n    <script src="/community.js?v=4" defer></script>\n    <script src="/community-page.js?v=4" defer></script>')}`;
+      <div class="detail">
+        <div class="detail__main">
+          <div class="preview" data-url="${esc(p.live)}" data-name="${esc(p.name)}">
+            <div class="preview__bar">
+              <span><i></i>${esc(host)}</span>
+              <div class="segmented" role="group" aria-label="Preview size">
+                <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+                <button type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+              </div>
+            </div>
+            <div class="preview__stage">
+              ${shot(p, 'fetchpriority="high" decoding="async"')}
+              <button class="button button--primary preview__run" type="button">${icon.play} Run the live preview here</button>
+            </div>
+          </div>
+          <p class="preview__note">A still of the page. Run it here, or open it in a new tab.</p>${
+            p.signature
+              ? `
+          <h2>What makes it different</h2>
+          <p>${esc(p.signature.replace(/\.$/, ""))}.</p>`
+              : ""
+          }${
+            p.description
+              ? `
+          <h2>About the page</h2>
+          <p>${esc(p.description)}</p>`
+              : ""
+          }
+        </div>
+        <div class="detail__side">
+          <div class="detail__intro">
+          <p class="tags"><span class="tag">Community</span><span class="tag">${cap(p.theme)}</span></p>
+          <h1>${esc(p.name)}</h1>
+          ${p.category ? `<p class="detail__cat">${esc(p.category)}</p>` : ""}
+          ${p.short ? `<p class="detail__short">${esc(p.short)}</p>` : ""}
+          ${byline(p)}
+          <div class="detail__actions">
+            <a class="button button--primary button--block" href="${esc(p.live)}" ${ext}>Open the live preview ${icon.out}</a>
+            <a class="button button--block" href="${esc(p.source)}" ${ext}>Source on GitHub ${icon.out}</a>
+          </div>
+          </div>
+          <div class="detail__more">
+          ${terminal(p, { small: true, label: "Run it locally", folder: "community" })}
+          <dl class="specs">${p.direction ? `
+            <div><dt>Art direction</dt><dd>${esc(p.direction)}</dd></div>` : ""}${p.type ? `
+            <div><dt>Typefaces</dt><dd>${esc(p.type)}</dd></div>` : ""}${
+            p.colors && p.colors.length
+              ? `
+            <div><dt>Palette</dt><dd class="swatches">${p.colors.map((c) => `<span role="img" aria-label="${esc(c)}" title="${esc(c)}" style="background: ${esc(c)}"></span>`).join("")}</dd></div>`
+              : ""
+          }${p.stack.length ? `
+            <div><dt>Stack</dt><dd>${esc(p.stack.join(" · "))}</dd></div>` : ""}
+            <div><dt>License</dt><dd>MIT, free for commercial use</dd></div>
+          </dl>
+          </div>
+        </div>
+      </div>${
+        others.length
+          ? `
+      <section class="section" aria-labelledby="more-title">
+        <div class="section-head">
+          <h2 id="more-title">More from the community</h2>
+          <a class="link-line" href="/collection">Browse the ${total} landing pages ${icon.right}</a>
+        </div>
+        <div class="grid">${others.map((q) => communityCard(q, "h3").replace(` id="${esc(q.slug)}"`, "")).join("")}
+        </div>
+      </section>`
+          : ""
+      }
+    </main>${footer()}${scripts()}`
+  );
+};
 
 const notFound = () =>
   head({ title: "Page not found — Shadcn Pages Free", description: "This page is not part of Shadcn Pages Free.", path: "/404", robots: "noindex" }) +
@@ -591,9 +759,10 @@ const notFound = () =>
 const out = new Map([
   ["index.html", home()],
   ["collection.html", collection()],
-  ["community.html", community()],
+  ["community.html", communityPage()],
   ["404.html", notFound()],
   ...projects.map((p, i) => [`landing-pages/${p.slug}.html`, detail(p, i)]),
+  ...community.map((p, i) => [`community/${p.slug}.html`, communityDetail(p, i)]),
 ]);
 
 // A page keeps its date in the sitemap until its HTML changes.
@@ -607,6 +776,7 @@ const urls = [
   { loc: `${SITE}/collection`, file: "collection.html", images: [] },
   { loc: `${SITE}/community`, file: "community.html", images: [] },
   ...projects.map((p) => ({ loc: SITE + p.page, file: `landing-pages/${p.slug}.html`, images: [p.cover] })),
+  ...community.map((p) => ({ loc: SITE + p.page, file: `community/${p.slug}.html`, images: [p.cover] })),
 ];
 out.set(
   "sitemap.xml",
@@ -644,25 +814,28 @@ out.set(
   ) + "\n",
 );
 
-// A page whose landing page left projects.js must not stay online.
+// A page whose landing page left projects.js (or community.js) must not stay online.
 const pagesDir = join(www, "landing-pages");
-const stale = existsSync(pagesDir) ? readdirSync(pagesDir).filter((f) => f.endsWith(".html") && !out.has(`landing-pages/${f}`)) : [];
+const communityDir = join(www, "community");
+const staleIn = (dir, name) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".html") && !out.has(`${name}/${f}`)).map((f) => `${name}/${f}`) : []);
+const stale = [...staleIn(pagesDir, "landing-pages"), ...staleIn(communityDir, "community")];
 
 if (check) {
-  const wrong = [...out.keys()].filter((file) => !same(file)).concat(stale.map((f) => `landing-pages/${f} (no longer in projects.js)`));
+  const wrong = [...out.keys()].filter((file) => !same(file)).concat(stale.map((f) => `${f} (no longer in its data file)`));
   if (wrong.length) {
     console.error(`These pages are out of date. Run "node scripts/build-site.mjs" and commit the result:\n  ${wrong.join("\n  ")}`);
     process.exit(1);
   }
-  console.log(`Site pages are up to date: ${out.size} files, ${total} landing pages.`);
+  console.log(`Site pages are up to date: ${out.size} files, ${total} landing pages, ${community.length} community pages.`);
 } else {
   mkdirSync(pagesDir, { recursive: true });
+  mkdirSync(communityDir, { recursive: true });
   let written = 0;
   for (const [file, text] of out) {
     if (same(file)) continue;
     writeFileSync(join(www, file), text);
     written++;
   }
-  for (const f of stale) rmSync(join(pagesDir, f));
+  for (const f of stale) rmSync(join(www, f));
   console.log(`Wrote ${written} of ${out.size} files (${total} landing pages${pro ? ", Pro shown" : ", Pro hidden"})${stale.length ? `, removed ${stale.length}` : ""}.`);
 }

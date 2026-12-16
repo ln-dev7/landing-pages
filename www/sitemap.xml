@@ -216,4 +216,14 @@
     <lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://free.shadcnpages.dev/showcase/ecrin.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://free.shadcnpages.dev/community/inkling</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://free.shadcnpages.dev/showcase/community/inkling.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://free.shadcnpages.dev/community/lull</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://free.shadcnpages.dev/showcase/community/lull.jpg</image:loc></image:image>
+  </url>
 </urlset>

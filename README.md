@@ -73,12 +73,12 @@ The pages are written from the data by a script, and committed:
 - `www/projects.js` lists the landing pages in collection order (`PROJECTS`) and the four on the home page (`FEATURED`).
 - `www/pro.js` holds Shadcn Pages Pro: `live: true` shows the "Get Pro" button, the "Need the whole site?" block, the
   Pro strip in the collection and a "Full site in Pro" tag on the free pages listed in `fullSites`; `false` hides all of it.
-- `www/community.js` lists the community pages. That page is drawn in the browser, so it needs no rebuild.
+- `www/community.js` lists the community pages, each with its own page at `/community/<slug>`.
 
-After changing `projects.js`, `pro.js` or the script, run it and commit the result (a GitHub check fails otherwise):
+After changing `projects.js`, `pro.js`, `community.js` or the script, run it and commit the result (a GitHub check fails otherwise):
 
 ```bash
-node scripts/build-site.mjs          # writes index, collection, community, 404, landing-pages/*, sitemap, manifest
+node scripts/build-site.mjs          # writes index, collection, community, 404, landing-pages/*, community/*, sitemap, manifest
 node scripts/build-site.mjs --check  # what the GitHub check runs
 ```
 
@@ -120,7 +120,8 @@ Publishing a merged community page (maintainer):
    is the default the site expects).
 2. Add a 1600×900 screenshot as `www/showcase/community/<slug>.jpg`.
 3. Add its entry at the top of `window.COMMUNITY` in `www/community.js` (the fields are documented at the top of the
-   file). The page sorts, numbers and counts entries by itself, and shows an empty state while the list is empty.
+   file), then run `node scripts/build-site.mjs` and commit the result: it writes the card and the page
+   `/community/<slug>`, with the live preview, the commands and the credit.
 
 When the maintainer reworks a contribution instead of merging it as it is, the entry gets a `redesign` field and the card
 reads "Original concept by <author>, redesign by LN". The first two community pages work this way: **Inkling** (a

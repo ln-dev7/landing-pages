@@ -29,7 +29,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="preload" href="/media/fonts/Geist[wght].woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=23" />
+    <link rel="stylesheet" href="/styles.css?v=24" />
     <script>
       try {
         var t = localStorage.getItem("theme");
@@ -68,13 +68,20 @@
         <p>One page per pull request. Original design, fictional brand, MIT code.</p>
         <a class="button button--primary" href="https://github.com/ln-dev7/landing-pages/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute a page <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
-      <div class="grid" id="community-projects"></div>
-      <div class="empty" id="community-empty" hidden>
-        <h2>Yours could be the first.</h2>
-        <p>Build an original landing page with Next.js and shadcn/ui, read the guide and open a pull request.</p>
-        <a class="button" href="https://github.com/ln-dev7/landing-pages/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Read the guide <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <div class="grid">
+          <article class="card reveal" id="inkling">
+            <a class="card__media" href="/community/inkling" aria-label="Inkling, a journal that asks one question a day"><span class="shot"><img src="/showcase/community/inkling.jpg?v=67a160e4" alt="Inkling home page, a journal that asks one question a day" width="1200" height="675" loading="lazy" decoding="async"></span></a>
+            <div class="card__row"><h2 class="card__name"><a href="/community/inkling">Inkling</a></h2><a class="card__go" href="https://inkling-lndev-community.vercel.app" target="_blank" rel="noopener" aria-label="Inkling, live preview">Preview <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+            <p class="card__cat">A journal that asks one question a day</p>
+            <p class="byline"><img src="https://github.com/paulino237.png?size=64" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Original concept by <a href="https://github.com/paulino237" target="_blank" rel="noopener"><strong>Miguel Fosso</strong></a>, redesign by <a href="https://lndev.me" target="_blank" rel="noopener"><strong>LN</strong></a></span></p>
+          </article>
+          <article class="card reveal" id="lull">
+            <a class="card__media" href="/community/lull" aria-label="Lull, a bedtime wind-down app"><span class="shot"><img src="/showcase/community/lull.jpg?v=d241e0c3" alt="Lull home page, a bedtime wind-down app" width="1200" height="675" loading="lazy" decoding="async"></span></a>
+            <div class="card__row"><h2 class="card__name"><a href="/community/lull">Lull</a></h2><a class="card__go" href="https://lull-lndev-community.vercel.app" target="_blank" rel="noopener" aria-label="Lull, live preview">Preview <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+            <p class="card__cat">A bedtime wind-down app</p>
+            <p class="byline"><img src="https://github.com/paulino237.png?size=64" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Original concept by <a href="https://github.com/paulino237" target="_blank" rel="noopener"><strong>Miguel Fosso</strong></a>, redesign by <a href="https://lndev.me" target="_blank" rel="noopener"><strong>LN</strong></a></span></p>
+          </article>
       </div>
-      <noscript><p class="empty">Turn on JavaScript to see the community pages, or browse the <a href="https://github.com/ln-dev7/landing-pages/tree/master/community">community folder on GitHub</a>.</p></noscript>
     </main>
     <footer class="wrap site-footer">
       <p><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg> Shadcn Pages Free</strong> <span>an open-source project by <a href="https://lndev.me" target="_blank" rel="noopener">LN</a></span></p>
@@ -88,8 +95,6 @@
       </nav>
     </footer>
     <script src="/analytics.js" defer></script>
-    <script src="/community.js?v=4" defer></script>
-    <script src="/community-page.js?v=4" defer></script>
-    <script src="/script.js?v=23" defer></script>
+    <script src="/script.js?v=24" defer></script>
   </body>
 </html>

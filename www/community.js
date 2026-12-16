@@ -10,7 +10,7 @@
  *   short        one sentence shown under the name
  *   description  two or three sentences shown under "Behind the design"
  *   image        screenshot, 1600×900, stored in showcase/community/<slug>.jpg
- *   url          live preview (defaults to https://<slug>-community.vercel.app)
+ *   url          live preview (defaults to https://<slug>-lndev-community.vercel.app)
  *   source       source code (defaults to the community/<slug> folder on GitHub)
  *   type         fonts used
  *   stack        ["Next.js 16", "Tailwind CSS 4", "shadcn/ui", …]

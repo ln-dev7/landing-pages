@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   title: "Lull — Fall asleep on purpose.",
   description:
     "An imagined bedtime app: pick when you want to be asleep and Lull lays out the half hour before it, lights down, phone away, four minutes of slow breathing.",
-  metadataBase: new URL("https://lull-community.vercel.app"),
+  metadataBase: new URL("https://lull-lndev-community.vercel.app"),
 };
 
 export const viewport: Viewport = {

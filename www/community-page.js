@@ -39,7 +39,7 @@
   }
   list.innerHTML = entries
     .map((p) => {
-      const live = p.url || `https://${p.slug}-community.vercel.app`;
+      const live = p.url || `https://${p.slug}-lndev-community.vercel.app`;
       const source = p.source || repo + p.slug;
       const profile = `https://github.com/${encodeURIComponent(p.author.github)}`;
       const media = p.image

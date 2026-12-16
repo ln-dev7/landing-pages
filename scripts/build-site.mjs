@@ -575,7 +575,7 @@ const community = () =>
         <a class="button" href="${GUIDE}" ${ext}>Read the guide ${icon.out}</a>
       </div>
       <noscript><p class="empty">Turn on JavaScript to see the community pages, or browse the <a href="${REPO}/tree/master/community">community folder on GitHub</a>.</p></noscript>
-    </main>${footer()}${scripts('\n    <script src="/community.js?v=3" defer></script>\n    <script src="/community-page.js?v=3" defer></script>')}`;
+    </main>${footer()}${scripts('\n    <script src="/community.js?v=4" defer></script>\n    <script src="/community-page.js?v=4" defer></script>')}`;
 
 const notFound = () =>
   head({ title: "Page not found — Shadcn Pages Free", description: "This page is not part of Shadcn Pages Free.", path: "/404", robots: "noindex" }) +

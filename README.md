@@ -116,7 +116,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening one.
 
 Publishing a merged community page (maintainer):
 
-1. Deploy it on Vercel: a new project with Root Directory `community/<slug>` (the domain `<slug>-community.vercel.app`
+1. Deploy it on Vercel: a new project named `<slug>-lndev-community` with Root Directory `community/<slug>` (the domain `<slug>-lndev-community.vercel.app`
    is the default the site expects).
 2. Add a 1600×900 screenshot as `www/showcase/community/<slug>.jpg`.
 3. Add its entry at the top of `window.COMMUNITY` in `www/community.js` (the fields are documented at the top of the

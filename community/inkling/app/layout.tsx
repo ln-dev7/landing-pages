@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   title: "Inkling — A journal that asks first.",
   description:
     "An imagined journal: one good question every morning, three lines from you, and a letter on Sunday that shows the thread running through your week.",
-  metadataBase: new URL("https://inkling-community.vercel.app"),
+  metadataBase: new URL("https://inkling-lndev-community.vercel.app"),
 };
 
 export const viewport: Viewport = {

@@ -541,11 +541,33 @@ number-flow-react {
   color: var(--ink);
 }
 
-/* Hero: the headline on the left, a window on the evening on the right */
+/* Hero: the headline falls asleep */
+.hero {
+  overflow: hidden;
+}
+/* A low glow on the horizon, where the evening sun has just gone. */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -46%;
+  width: min(1200px, 160vw);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffc53d73, #ffb36b33 55%, transparent);
+  pointer-events: none;
+}
 .sky-1 > .hero-inner {
-  padding-block: 28px 128px;
+  position: relative;
+  padding-block: 28px 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 .hero-top {
+  align-self: stretch;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -565,134 +587,129 @@ number-flow-react {
   background: #ffffffb3;
   font-size: 13.5px;
 }
-.hero-grid {
-  margin-top: 64px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
-  align-items: center;
-  gap: 48px 64px;
-}
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-h1 {
-  font-size: clamp(52px, 6.4vw, 96px);
+.sleepy {
+  --sleep: 0;
+  margin-top: 56px;
+  font-size: clamp(50px, 14.6vw, 196px);
   line-height: 0.92;
+}
+.sleepy-line {
+  display: block;
   white-space: nowrap;
 }
+.gap {
+  display: inline-block;
+  width: 0.24em;
+}
+/* Each letter dozes on the breath: down and over on the out-breath, back up on the in-breath.
+   The delay sends the wave through the words. Scrolling adds to the sag. */
+.z-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  transform: translateY(calc(var(--sleep) * 0.18em)) rotate(calc(var(--sleep) * var(--lean) * 1.2));
+  animation: doze 10.9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.16s);
+}
+@keyframes doze {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  46% {
+    translate: 0 -0.04em;
+    rotate: 0deg;
+  }
+  78% {
+    translate: 0 0.08em;
+    rotate: calc(var(--lean) * 0.7);
+  }
+}
+/* The period is a moon, and it snores. */
+.moon-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.46em;
+  height: 0.46em;
+  margin-left: 0.06em;
+  vertical-align: baseline;
+}
+.moon-dot svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: var(--sun);
+  filter: drop-shadow(0 0 0.06em #ff9f5a);
+  animation: glow 10.9s ease-in-out infinite;
+}
+@keyframes glow {
+  0%,
+  100% {
+    scale: 0.9;
+    filter: drop-shadow(0 0 0.03em #ff9f5a99);
+  }
+  46% {
+    scale: 1.06;
+    filter: drop-shadow(0 0 0.12em #ff9f5a);
+  }
+}
+.zz {
+  position: absolute;
+  left: 88%;
+  bottom: 84%;
+  font-style: normal;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0;
+  animation: snore 10.9s ease-out infinite;
+}
+.zz-1 {
+  font-size: 0.22em;
+  animation-delay: 5.2s;
+}
+.zz-2 {
+  font-size: 0.17em;
+  animation-delay: 6.2s;
+}
+.zz-3 {
+  font-size: 0.13em;
+  animation-delay: 7.2s;
+}
+@keyframes snore {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  40% {
+    opacity: 0;
+    translate: 1.6em -3.2em;
+  }
+  100% {
+    opacity: 0;
+    translate: 1.6em -3.2em;
+  }
+}
+.breath-line {
+  margin-top: 60px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: #ffffff8c;
+  font-size: 13.5px;
+}
 .hero-lede {
-  margin-top: 36px;
-  max-width: 36ch;
+  margin-top: 30px;
+  max-width: 46ch;
   color: var(--ink);
 }
 .hero-actions {
-  margin-top: 34px;
+  margin-top: 30px;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
-}
-
-/* The window: a sun that breathes at five and a half breaths a minute,
-   setting behind the hills as you scroll. */
-.window {
-  position: relative;
-  isolation: isolate;
-  height: clamp(440px, 40vw, 580px);
-  border-radius: 44px;
-  overflow: hidden;
-  background: linear-gradient(180deg, #ffe6c7 0%, #ffcaa6 48%, #f7b4c6 100%);
-  box-shadow: 0 40px 80px -44px #221a5b80;
-}
-.window-tag {
-  position: absolute;
-  z-index: 3;
-  top: 22px;
-  left: 50%;
-  translate: -50% 0;
-  padding: 8px 14px;
-  border-radius: 99px;
-  background: #ffffffb3;
-  font-size: 13px;
-  white-space: nowrap;
-}
-.window-sun {
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  top: 20%;
-  width: 44%;
-  translate: -50% 0;
-}
-.sun {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #ffe27a, #ffc53d 55%, #ff9f5a);
-  box-shadow:
-    0 0 0 30px #ffd36b4d,
-    0 0 0 68px #ffd36b26;
-  animation: breathe 10.9s ease-in-out infinite;
-}
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scale(0.86);
-  }
-  46% {
-    transform: scale(1.04);
-  }
-}
-.hills {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 56%;
-}
-.window-card {
-  position: absolute;
-  z-index: 2;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 20px 12px 12px;
-  border-radius: 28px;
-  background: #fff;
-  box-shadow: 0 18px 40px -22px #14113a;
-}
-.window-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 18px;
-  background: var(--butter);
-}
-.window-card .mono {
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-.window-time {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 30px;
-  line-height: 1.05;
-}
-.window-side {
-  margin-left: auto;
-  text-align: right;
-}
-.window-side b {
-  display: block;
-  font-size: 16px;
-  font-weight: 600;
 }
 
 /* The dock: the only navigation, floating at the bottom of the screen */
@@ -1293,9 +1310,6 @@ h1 {
 }
 
 @media (max-width: 1000px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
   .tonight,
   .faq {
     grid-template-columns: 1fr;
@@ -1325,46 +1339,21 @@ h1 {
     padding-block: 84px;
   }
   .sky-1 > .hero-inner {
-    padding-block: 20px 96px;
+    padding-block: 20px 104px;
   }
-  .hero-grid {
-    margin-top: 48px;
+  .sleepy {
+    margin-top: 64px;
+    font-size: clamp(48px, 15.4vw, 80px);
+  }
+  .breath-line {
+    margin-top: 36px;
+    font-size: 12px;
+  }
+  .breath-line span {
+    display: none;
   }
   .hero-lede {
     font-size: 19px;
-  }
-  .window {
-    height: 400px;
-    border-radius: 34px;
-  }
-  .window-sun {
-    width: 58%;
-    top: 22%;
-  }
-  .sun {
-    box-shadow:
-      0 0 0 20px #ffd36b4d,
-      0 0 0 46px #ffd36b26;
-  }
-  .window-tag {
-    font-size: 12px;
-  }
-  .window-tag span {
-    display: none;
-  }
-  .window-card {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    gap: 12px;
-    padding: 10px 16px 10px 10px;
-  }
-  .window-icon {
-    width: 46px;
-    height: 46px;
-  }
-  .window-time {
-    font-size: 26px;
   }
   .wordmark {
     font-size: 28px;

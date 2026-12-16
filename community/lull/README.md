@@ -15,7 +15,7 @@ Next.js · React · Tailwind CSS · fully customized shadcn/ui (Base UI). Every 
 
 ## A page that falls asleep
 
-There is no header. The page goes from evening to night as you scroll, peach to lilac to deep blue, and the hero opens a window on the evening, where a sun breathes at five and a half breaths a minute, then sets behind the hills as you scroll. The only navigation is a dock floating at the bottom of the screen, like an app's tab bar; it steps aside while it would cover the hero's own buttons.
+There is no header. The page goes from evening to night as you scroll, peach to lilac to deep blue, and the headline falls asleep: its letters doze one after the other at five and a half breaths a minute, the period is a moon that snores, and the letters sag a little more as you scroll. The only navigation is a dock floating at the bottom of the screen, like an app's tab bar; it steps aside while it would cover the hero's own buttons.
 
 ## Interactive demo
 

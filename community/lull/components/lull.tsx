@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import NumberFlow from "@number-flow/react";
-import { MotionConfig, motion, useScroll, useTransform } from "motion/react";
+import { MotionConfig, motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ChartNoAxesColumn, Moon, MoonStar, Star, Sunset, Unlink, WifiOff, Wind, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
@@ -392,6 +392,44 @@ function Plans() {
   );
 }
 
+/*
+ * The headline falls asleep. Each letter dozes on the breath (in for five, out for six),
+ * the wave running through the words; the period is a moon, and scrolling lets the
+ * letters sink and lean on each other a little more.
+ */
+const lean = [-8, 5, -3, 9, -6, 4, -9, 6, -4, 7, -3];
+function SleepyTitle({ sleep }: { sleep: MotionValue<number> }) {
+  let n = 0;
+  const line = (text: string) =>
+    text.split("").map((char) => {
+      const i = n++;
+      if (char === " ") return <span key={i} className="gap"> </span>;
+      return (
+        <span key={i} className="z-letter" style={{ ["--i" as string]: i, ["--lean" as string]: `${lean[i % lean.length]}deg` }}>
+          {char}
+        </span>
+      );
+    });
+  return (
+    <motion.h1 id="top-title" className="sleepy" aria-label="Fall asleep on purpose." style={{ ["--sleep" as string]: sleep }} variants={rise}>
+      <span className="sleepy-line" aria-hidden="true">
+        {line("Fall asleep")}
+      </span>
+      <span className="sleepy-line" aria-hidden="true">
+        {line("on purpose")}
+        <span className="moon-dot">
+          <svg viewBox="0 0 40 40">
+            <path d="M33 25.5A15 15 0 0 1 14.5 7a15 15 0 1 0 18.5 18.5Z" />
+          </svg>
+          <i className="zz zz-1">z</i>
+          <i className="zz zz-2">z</i>
+          <i className="zz zz-3">z</i>
+        </span>
+      </span>
+    </motion.h1>
+  );
+}
+
 export default function Lull() {
   const { active, select } = useActiveSection(
     dock.map((d) => d.id),
@@ -402,7 +440,10 @@ export default function Lull() {
   const now = useNow();
   const hero = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
-  const sunset = useTransform(scrollYProgress, [0, 1], [0, 220]);
+  const reduced = usePrefersReducedMotion();
+  const drift = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
+  const still = useTransform(scrollYProgress, () => 0);
+  const sleep = reduced ? still : drift;
   // The dock steps aside until the hero's buttons are clear of the spot where it floats.
   const actions = useRef<HTMLDivElement>(null);
   const [away, setAway] = useState(false);
@@ -413,9 +454,12 @@ export default function Lull() {
       setAway(!!r && r.bottom > window.innerHeight - 104);
     };
     check();
+    // Measure again once the hero has finished arriving.
+    const settle = window.setTimeout(check, 1400);
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
     return () => {
+      window.clearTimeout(settle);
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", check);
     };
@@ -438,62 +482,30 @@ export default function Lull() {
               </a>
               <p className="mono now">{windDown(now, bed)}</p>
             </motion.div>
-            <div className="hero-grid">
-              <div className="hero-copy">
-                <motion.h1 id="top-title" variants={rise}>
-                  Fall asleep
-                  <br />
-                  on purpose.
-                </motion.h1>
-                <motion.p className="lede hero-lede" variants={rise}>
-                  Lull builds a thirty-minute wind-down around your bedtime: lights down, phone away, four minutes of slow breathing. Then it goes quiet until morning.
-                </motion.p>
-                <motion.div className="hero-actions" variants={rise} ref={actions}>
-                  <Button size="lg" nativeButton={false} render={<a href="#tonight" />} onClick={() => select("tonight")}>
-                    Plan tonight
-                  </Button>
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="button-soft"
-                    onClick={() => {
-                      select("breathe");
-                      document.getElementById("breathe")?.scrollIntoView();
-                      window.setTimeout(() => setBreath((n) => n + 1), 900);
-                    }}
-                  >
-                    Try one breath
-                  </Button>
-                </motion.div>
-              </div>
-              {/* A window on the evening: the sun breathes at five and a half breaths a minute, and sets as you scroll. */}
-              <motion.div className="window" variants={rise}>
-                <p className="mono window-tag">
-                  <span>breathe with the sun · </span>in for five, out for six
-                </p>
-                <motion.div className="window-sun" style={{ y: sunset }} aria-hidden="true">
-                  <div className="sun" />
-                </motion.div>
-                <svg className="hills" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M0 118C110 70 220 58 330 98s200 58 270 4V300H0Z" fill="#ff9a76" />
-                  <path d="M0 176c130-44 250-26 360 2s170 24 240-10V300H0Z" fill="#b9a8f5" />
-                  <path d="M0 236c150-26 300-18 420 0s140 14 180 2V300H0Z" fill="#221a5b" />
-                </svg>
-                <div className="window-card">
-                  <span className="window-icon" aria-hidden="true">
-                    <Moon size={24} fill="currentColor" strokeWidth={0} />
-                  </span>
-                  <div>
-                    <p className="mono">Asleep by</p>
-                    <p className="window-time">{clock(bed)}</p>
-                  </div>
-                  <div className="window-side">
-                    <p className="mono">Wind-down</p>
-                    <b>{clock(bed - 45)}</b>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
+            <SleepyTitle sleep={sleep} />
+            <motion.p className="mono breath-line" variants={rise}>
+              <span>the letters breathe with you · </span>in for five, out for six
+            </motion.p>
+            <motion.p className="lede hero-lede" variants={rise}>
+              Lull builds a thirty-minute wind-down around your bedtime: lights down, phone away, four minutes of slow breathing. Then it goes quiet until morning.
+            </motion.p>
+            <motion.div className="hero-actions" variants={rise} ref={actions}>
+              <Button size="lg" nativeButton={false} render={<a href="#tonight" />} onClick={() => select("tonight")}>
+                Plan tonight
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="button-soft"
+                onClick={() => {
+                  select("breathe");
+                  document.getElementById("breathe")?.scrollIntoView();
+                  window.setTimeout(() => setBreath((n) => n + 1), 900);
+                }}
+              >
+                Try one breath
+              </Button>
+            </motion.div>
           </motion.div>
         </section>
 

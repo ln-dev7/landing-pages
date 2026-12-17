@@ -1032,14 +1032,12 @@ a.tag--pro:hover {
 .chip:hover {
   border-color: var(--ink);
 }
-.chip[aria-pressed="true"],
-.chip--dark {
+.chip[aria-pressed="true"] {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--bg);
 }
-.chip[aria-pressed="true"] .count,
-.chip--dark .count {
+.chip[aria-pressed="true"] .count {
   color: inherit;
   opacity: 0.7;
 }

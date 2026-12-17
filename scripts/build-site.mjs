@@ -22,7 +22,7 @@ import { createHash } from "node:crypto";
 
 const www = join(dirname(fileURLToPath(import.meta.url)), "..", "www");
 const check = process.argv.includes("--check");
-const ASSETS = 24; // raise to make browsers fetch styles.css and script.js again
+const ASSETS = 25; // raise to make browsers fetch styles.css and script.js again
 
 const load = (file) => {
   const window = {};
@@ -80,7 +80,6 @@ const size = (file) => {
   return null;
 };
 for (const p of projects) {
-  p.theme = luminance(p.colors[0]) < 0.2 ? "dark" : "light";
   p.live = p.url || `https://${p.slug}-lndev.vercel.app`;
   p.source = p.source || TREE + p.slug;
   p.page = `/landing-pages/${p.slug}`;
@@ -101,7 +100,6 @@ const community = (load("community.js").COMMUNITY || [])
   .filter((p) => p && p.slug && p.name && p.author && p.author.name && p.author.github)
   .sort((a, b) => String(b.added || "").localeCompare(String(a.added || "")));
 for (const p of community) {
-  p.theme = p.colors && p.colors[0] ? (luminance(p.colors[0]) < 0.2 ? "dark" : "light") : "light";
   p.live = p.url || `https://${p.slug}-lndev-community.vercel.app`;
   p.source = p.source || COMMUNITY_TREE + p.slug;
   p.page = `/community/${p.slug}`;
@@ -233,11 +231,11 @@ const scripts = (more = "") => `
 </html>
 `;
 
-const tags = (p, { style = true } = {}) =>
-  `<p class="tags"><span class="tag">${cap(p.theme)}</span>${style ? `<span class="tag">${cap(p.group)}</span>` : ""}${p.proUrl ? `<a class="tag tag--pro" href="${esc(p.proUrl)}" ${ext}>Full site in Pro</a>` : ""}</p>`;
+const tags = (p) =>
+  `<p class="tags"><span class="tag">${cap(p.group)}</span>${p.proUrl ? `<a class="tag tag--pro" href="${esc(p.proUrl)}" ${ext}>Full site in Pro</a>` : ""}</p>`;
 
 const card = (p, heading = "h2") => `
-          <article class="card reveal" id="${esc(p.slug)}" data-style="${esc(p.group)}" data-theme="${p.theme}" data-search="${esc([p.name, p.category, p.direction, p.short, p.type, p.group, p.theme, p.stack.join(" ")].join(" ").toLowerCase())}">
+          <article class="card reveal" id="${esc(p.slug)}" data-style="${esc(p.group)}" data-search="${esc([p.name, p.category, p.direction, p.short, p.type, p.group, p.stack.join(" ")].join(" ").toLowerCase())}">
             <a class="card__media" href="${p.page}" aria-label="${esc(p.name)}, ${esc(lower(p.category))}">${shot(p)}</a>
             <div class="card__row"><${heading} class="card__name"><a href="${p.page}">${esc(p.name)}</a></${heading}><a class="card__go" href="${esc(p.live)}" ${ext} aria-label="${esc(p.name)}, live preview">Preview ${icon.out}</a></div>
             <p class="card__cat">${esc(p.category)}</p>
@@ -272,7 +270,8 @@ const itemList = () => ({
 /* ---------- Home ---------- */
 const home = () => {
   const description = `Shadcn Pages Free: ${total} open-source shadcn/ui landing pages that don't look like shadcn. Next.js, Tailwind CSS, a live preview and the full source code for each.`;
-  const firstDark = projects.find((p) => p.theme === "dark" && p !== projects[0]);
+  // The third cover is a dark page, so the three read as different pages at a glance.
+  const firstDark = projects.find((p) => luminance(p.colors[0]) < 0.2 && p !== projects[0]);
   const covers = [projects[2], projects[0], firstDark || projects[1]].filter(Boolean);
   const lead = projects[0];
   const proBlock = () => {
@@ -349,8 +348,6 @@ const home = () => {
         <nav class="styles-nav" aria-label="Browse by style">
           <span class="kicker">Browse by style</span>
           ${styles.map((s) => `<a class="chip" href="/collection?style=${s}">${cap(s)} <span class="count">${pad(countOf("group", s))}</span></a>`).join("\n          ")}
-          <a class="chip" href="/collection?theme=light">Light</a>
-          <a class="chip chip--dark" href="/collection?theme=dark">Dark</a>
         </nav>
       </section>
 
@@ -371,7 +368,7 @@ const home = () => {
             <div class="card__actions">
               <a class="button button--primary" href="${esc(p.live)}" ${ext}>Live preview ${icon.out}</a>
               <a class="button" href="${p.page}">Get the code</a>
-              ${tags(p, { style: false })}
+              ${tags(p)}
             </div>
           </article>`,
           )
@@ -410,7 +407,7 @@ ${pro ? proBlock() : ""}
 
 /* ---------- Collection ---------- */
 const collection = () => {
-  const description = `${total} free, open-source shadcn/ui landing page templates built with Next.js and Tailwind CSS. Filter by style or theme, open a live preview, take the code.`;
+  const description = `${total} free, open-source shadcn/ui landing page templates built with Next.js and Tailwind CSS. Filter by style, open a live preview, take the code.`;
   const cards = projects.map((p) => card(p));
   if (pro)
     cards.splice(
@@ -448,7 +445,7 @@ const collection = () => {
         <label class="search">
           ${icon.search}
           <span class="sr-only">Search the collection</span>
-          <input id="search" type="search" placeholder="Search: tracker, dark, serif…" autocomplete="off" />
+          <input id="search" type="search" placeholder="Search: tracker, editorial, serif…" autocomplete="off" />
         </label>
       </div>
       <div class="filters" id="filters">
@@ -457,11 +454,6 @@ const collection = () => {
           ${styles.map((s) => `<button class="chip" type="button" data-filter-style="${s}" aria-pressed="false">${cap(s)} <span class="count">${pad(countOf("group", s))}</span></button>`).join("\n          ")}
         </div>
         <div>
-          <div class="segmented" role="group" aria-label="Theme">
-            <button type="button" data-filter-theme="any" aria-pressed="true">Any</button>
-            <button type="button" data-filter-theme="light" aria-pressed="false">Light</button>
-            <button type="button" data-filter-theme="dark" aria-pressed="false">Dark</button>
-          </div>
           <p class="status" id="status" role="status">${total} of ${total} shown</p>
         </div>
       </div>
@@ -730,7 +722,7 @@ const communityDetail = (p, i) => {
         </div>
         <div class="detail__side">
           <div class="detail__intro">
-          <p class="tags"><span class="tag">Community</span><span class="tag">${cap(p.theme)}</span></p>
+          <p class="tags"><span class="tag">Community</span></p>
           <h1>${esc(p.name)}</h1>
           ${p.category ? `<p class="detail__cat">${esc(p.category)}</p>` : ""}
           ${p.short ? `<p class="detail__short">${esc(p.short)}</p>` : ""}

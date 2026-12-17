@@ -64,7 +64,7 @@ See each project's README for its configuration.
 ## Showcase
 
 `www/` is the collection website: a selection of four pages on `/`, the whole collection on `/collection` with search
-and filters by style and theme, one page per landing page on `/landing-pages/<slug>` (live preview in a frame, source,
+and filters by style, one page per landing page on `/landing-pages/<slug>` (live preview in a frame, source,
 commands, typefaces, palette) and the community pages on `/community`. Plain HTML, CSS and JavaScript, light and dark,
 no dependencies and no build step on Vercel.
 

@@ -118,13 +118,12 @@
     });
   });
 
-  /* Collection: style, theme and search filter the cards that are already in the page. */
+  /* Collection: style and search filter the cards that are already in the page. */
   const cards = $$(".card[data-style]");
   if ($("#filters") && cards.length) {
     const params = new URLSearchParams(location.search);
     const state = {
       style: params.get("style") || "all",
-      theme: params.get("theme") || "any",
       q: params.get("q") || "",
     };
     const search = $("#search");
@@ -138,16 +137,12 @@
       cards.forEach((card) => {
         const match =
           (state.style === "all" || card.dataset.style === state.style) &&
-          (state.theme === "any" || card.dataset.theme === state.theme) &&
           (!needle || card.dataset.search.includes(needle));
         card.hidden = !match;
         if (match) shown++;
       });
       $$("[data-filter-style]").forEach((b) =>
         b.setAttribute("aria-pressed", String(b.dataset.filterStyle === state.style)),
-      );
-      $$("[data-filter-theme]").forEach((b) =>
-        b.setAttribute("aria-pressed", String(b.dataset.filterTheme === state.theme)),
       );
       status.textContent = `${shown} of ${cards.length} shown`;
       empty.hidden = shown > 0;
@@ -159,7 +154,6 @@
       }
       const next = new URLSearchParams();
       if (state.style !== "all") next.set("style", state.style);
-      if (state.theme !== "any") next.set("theme", state.theme);
       if (needle) next.set("q", state.q.trim());
       const query = next.toString();
       history.replaceState(null, "", location.pathname + (query ? `?${query}` : "") + location.hash);
@@ -170,18 +164,12 @@
         apply();
       }),
     );
-    $$("[data-filter-theme]").forEach((b) =>
-      b.addEventListener("click", () => {
-        state.theme = b.dataset.filterTheme;
-        apply();
-      }),
-    );
     search.addEventListener("input", () => {
       state.q = search.value;
       apply();
     });
     $("[data-reset]")?.addEventListener("click", () => {
-      Object.assign(state, { style: "all", theme: "any", q: "" });
+      Object.assign(state, { style: "all", q: "" });
       search.value = "";
       apply();
       search.focus();

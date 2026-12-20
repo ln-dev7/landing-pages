@@ -8,3 +8,6 @@ www/showcase/**/*.mp4
 www/showcase/videos/
 # pro templates live in their own repository
 /pro/
+
+# Work in progress kept out of the repo and of the site (new landing pages before they are published)
+/drafts/
